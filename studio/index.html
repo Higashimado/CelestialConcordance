@@ -7,9 +7,21 @@
     <base href="../" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>工作台 CelestialConcordance</title>
+    <meta name="description" content="历史星图与当年星空的对照" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#26394f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CelestialConcordance" />
+    <meta property="og:title" content="工作台 CelestialConcordance" />
+    <meta property="og:description" content="历史星图与当年星空的对照" />
+    <meta property="og:url" content="https://higashimado.github.io/CelestialConcordance/studio/" />
+    <meta property="og:image" content="https://higashimado.github.io/CelestialConcordance/img/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="img/mark.svg" />
     <link rel="apple-touch-icon" href="img/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -181,10 +193,19 @@
           </div>
         </div>
         <div id="settings" class="plate">
-          <label class="mark iconselect" data-i18n-tip="ui.lang">
-            <span class="glyph-lang" aria-hidden="true"><b>文</b><i>A</i></span>
-            <select id="lang-select" data-i18n-aria="ui.lang"></select>
-          </label>
+          <div class="lang-pick">
+            <button
+              type="button"
+              id="lang-pick"
+              class="mark"
+              aria-controls="lang-menu"
+              data-i18n-aria="ui.lang"
+              data-i18n-tip="ui.lang"
+            >
+              <span class="glyph-lang" aria-hidden="true"><b>文</b><i>A</i></span>
+            </button>
+            <div id="lang-menu" role="group" data-i18n-aria="ui.lang" hidden></div>
+          </div>
           <a
             class="mark"
             href="https://github.com/Higashimado/CelestialConcordance"

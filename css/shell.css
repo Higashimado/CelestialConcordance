@@ -270,7 +270,7 @@ body:has(#rule[hidden]) {
   cursor: pointer;
 }
 
-.mark:has(input:not(:checked)):not(.iconselect) {
+.mark:has(input:not(:checked)) {
   color: var(--ink-3);
 }
 
@@ -433,21 +433,54 @@ body:has(#rule[hidden]) {
 }
 
 /* ---- The language switcher ---- */
-/* The select covers the mark at zero opacity, so the native list opens. */
-.iconselect > select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  font-size: var(--fs-body);
-  cursor: pointer;
-  appearance: none;
+/* The list hangs from the plate's right edge, over the rail. */
+#settings {
+  position: relative;
 }
 
-.iconselect:focus-within {
-  outline: 1.5px solid var(--accent-ink);
-  outline-offset: -2px;
+#lang-pick[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--band);
+  box-shadow: inset 0 -2px 0 var(--spark);
+}
+
+#lang-menu {
+  position: absolute;
+  top: calc(100% + var(--gap-xs));
+  right: -1px;
+  z-index: 3;
+  min-width: 132px;
+  padding: var(--gap-xs) 0;
+  background: var(--panel-solid);
+  border: var(--hairline) solid var(--hair);
+  box-shadow: var(--shadow-plate);
+}
+
+#lang-menu button {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0 var(--gap);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-note);
+  font-size: var(--fs-body);
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#lang-menu button:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+#lang-menu .is-current {
+  color: var(--ink);
+  box-shadow: inset 2px 0 0 var(--spark);
 }
 
 /* Two scripts in one glyph, naming neither language. */
@@ -1937,7 +1970,7 @@ kbd {
 }
 
 /* Whatever hidden toggles fades both ways. On a phone fold menus lie open in a sheet. */
-:is(#journal, #align, #chart-picker, .picker, .fold-menu, .drop-menu, .cc-canvas-menu, .cc-upright):not(.tray *) {
+:is(#journal, #align, #chart-picker, .picker, .fold-menu, .drop-menu, .cc-canvas-menu, .cc-upright, #lang-menu):not(.tray *) {
   transition:
     opacity var(--dur) var(--ease),
     translate var(--dur) var(--ease),
@@ -2315,6 +2348,30 @@ kbd {
     order: 1;
   }
 
+  /* The languages open in the sheet under their group, two to a row. */
+  .tray .lang-pick {
+    display: contents;
+  }
+
+  .tray #lang-menu {
+    position: static;
+    order: 1;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+    background: var(--ground-2);
+    box-shadow: none;
+  }
+
+  .tray #lang-menu button {
+    height: 44px;
+  }
+
+  .tray #lang-menu button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   /* Pinch zooms and the map's button turns upright. */
   .tray :is(.ol-zoom, .ol-control .cc-upright) {
     display: none;
@@ -2347,7 +2404,7 @@ kbd {
     box-shadow: inset 0 -2px 0 var(--spark);
   }
 
-  .tray .mark:has(input:not(:checked)):not(.iconselect) {
+  .tray .mark:has(input:not(:checked)) {
     color: var(--ink-note);
   }
 

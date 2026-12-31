@@ -1,6 +1,7 @@
 /** lang-select.js - the language switcher, and the address it leaves behind. */
 
 // Both pages use this, so the two switchers cannot disagree.
+import { wireDrop } from './desk.js';
 import * as I18n from './i18n.js';
 import { localeHref } from './i18n.js';
 
@@ -22,26 +23,34 @@ const LANG_NAMES = {
  *        locale. The default is this same page under the matching language shell.
  */
 export function wireLangSelect(shellHref = localeHref) {
-  const select = document.getElementById('lang-select');
-  if (!select) return;
+  const button = document.getElementById('lang-pick');
+  const menu = document.getElementById('lang-menu');
+  if (!button || !menu) return;
+  const show = wireDrop(button, menu);
 
   const fill = () => {
     const current = I18n.getLocale();
-    select.replaceChildren();
-    for (const locale of I18n.SUPPORTED) {
-      const option = document.createElement('option');
-      option.value = locale;
-      option.lang = locale;
-      option.textContent = LANG_NAMES[locale] || locale;
-      option.selected = locale === current;
-      select.append(option);
-    }
+    menu.replaceChildren(
+      ...I18n.SUPPORTED.map((locale) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.lang = locale;
+        row.textContent = LANG_NAMES[locale] || locale;
+        row.classList.toggle('is-current', locale === current);
+        row.setAttribute('aria-pressed', String(locale === current));
+        row.addEventListener('click', () => {
+          show(false);
+          button.focus({ preventScroll: true });
+          I18n.setLocale(locale);
+        });
+        return row;
+      })
+    );
   };
 
   fill();
-  select.addEventListener('change', () => I18n.setLocale(select.value));
   I18n.subscribe((locale) => {
-    // setLocale has run applyDOM; only the list's selected row is not keyed.
+    // setLocale has run applyDOM; only the list's current row is not keyed.
     fill();
 
     // Stamp the new language's shell into the address: a path segment outranks the stored choice,
