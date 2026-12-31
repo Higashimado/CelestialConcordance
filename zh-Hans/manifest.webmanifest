@@ -1,7 +1,7 @@
 {
   "name": "经星图考",
   "short_name": "经星图考",
-  "description": "历史星图与当年星空的对照",
+  "description": "历史星图与星空的对照",
   "lang": "zh-Hans",
   "start_url": "./",
   "scope": "../",

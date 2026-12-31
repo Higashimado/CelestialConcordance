@@ -1,7 +1,7 @@
 {
   "name": "CelestialConcordance",
   "short_name": "Concordance",
-  "description": "Cartas celestes históricas cotejadas con el cielo de su época",
+  "description": "Cartas celestes históricas cotejadas con el cielo estrellado",
   "lang": "es",
   "start_url": "./",
   "scope": "../",

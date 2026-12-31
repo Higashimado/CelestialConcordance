@@ -1,7 +1,7 @@
 {
   "name": "CelestialConcordance",
   "short_name": "Concordance",
-  "description": "Historical star charts matched to the skies of their time",
+  "description": "Historical star charts compared with the sky",
   "lang": "en",
   "start_url": "./",
   "scope": "../",

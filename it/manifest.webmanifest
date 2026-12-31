@@ -1,7 +1,7 @@
 {
   "name": "CelestialConcordance",
   "short_name": "Concordance",
-  "description": "Carte celesti storiche confrontate con il cielo della loro epoca",
+  "description": "Carte celesti storiche confrontate con il cielo stellato",
   "lang": "it",
   "start_url": "./",
   "scope": "../",
