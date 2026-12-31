@@ -1,0 +1,9 @@
+The 89 constellation charts in this directory are the IAU/Sky & Telescope charts,
+drawn by Alan MacRobert, published at https://iauarchive.eso.org/public/themes/constellations/
+under the Creative Commons Attribution 4.0 International licence.
+
+They are redistributed here unmodified. Attribution: Sky & Telescope magazine
+(Roger Sinnott and Rick Fienberg); constellation patterns by Alan MacRobert; published
+by the International Astronomical Union.
+
+Licence: https://creativecommons.org/licenses/by/4.0/

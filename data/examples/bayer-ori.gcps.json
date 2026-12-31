@@ -1,0 +1,162 @@
+{
+ "schema": 3,
+ "resource": {
+  "id": "bayer-ori",
+  "service": "https://www.e-rara.ch/i3f/v20/77529",
+  "width": 6086,
+  "height": 4361
+ },
+ "note": "Control points matching engraved stars to Hipparcos numbers. Pixel coordinates are full resolution, origin at the top left of the image named in resource.",
+ "count": 14,
+ "epoch": 900,
+ "chirality": -1,
+ "transformation": "polynomial3",
+ "placement": {
+  "cx": 3615.6033476121324,
+  "cy": 2290.8724096734313,
+  "s": 7.9509254061717485,
+  "phi0": 169.63078863921316
+ },
+ "gcps": [
+  {
+   "id": "p2",
+   "hip": 27989,
+   "resource": [
+    2437.1,
+    1859.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p3",
+   "hip": 25336,
+   "resource": [
+    3010.2,
+    1919.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p4",
+   "hip": 24436,
+   "resource": [
+    3270.9,
+    3090.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p5",
+   "hip": 27366,
+   "resource": [
+    2669.7,
+    3248.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p6",
+   "hip": 26727,
+   "resource": [
+    2770.3,
+    2620.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p7",
+   "hip": 26311,
+   "resource": [
+    2845.9,
+    2556.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p8",
+   "hip": 25930,
+   "resource": [
+    2916.5,
+    2478.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p9",
+   "hip": 25281,
+   "resource": [
+    3059.3,
+    2635.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p10",
+   "hip": 26241,
+   "resource": [
+    2873,
+    2943
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p11",
+   "hip": 21421,
+   "resource": [
+    3882,
+    1013.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p12",
+   "hip": 20205,
+   "resource": [
+    4203.7,
+    1032.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p13",
+   "hip": 31681,
+   "resource": [
+    1599.1,
+    1104.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p14",
+   "hip": 30883,
+   "resource": [
+    1745.8,
+    802.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p15",
+   "hip": 32349,
+   "resource": [
+    1633.2,
+    3762.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  }
+ ]
+}

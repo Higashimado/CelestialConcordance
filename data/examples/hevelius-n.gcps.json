@@ -1,0 +1,816 @@
+{
+ "schema": 3,
+ "resource": {
+  "id": "hevelius-n",
+  "service": "https://www.e-rara.ch/i3f/v20/133876",
+  "width": 6859,
+  "height": 6542
+ },
+ "note": "Control points matching engraved stars to Hipparcos numbers. Pixel coordinates are full resolution, origin at the top left of the image named in resource.",
+ "count": 79,
+ "epoch": 900,
+ "chirality": 1,
+ "transformation": "polynomial3",
+ "placement": {
+  "cx": 3319.5759991762743,
+  "cy": 3170.3088881470876,
+  "s": 25.96268236611449,
+  "phi0": 267.90036494276137
+ },
+ "view": {
+  "mode": "chart",
+  "rotation": -6.7593732499984185
+ },
+ "gcps": [
+  {
+   "id": "p1",
+   "hip": 54061,
+   "resource": [
+    2607.9,
+    2415.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p2",
+   "hip": 53910,
+   "resource": [
+    2467.9,
+    2382.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p3",
+   "hip": 58001,
+   "resource": [
+    2373.9,
+    2584.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p4",
+   "hip": 59774,
+   "resource": [
+    2471.9,
+    2656.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p5",
+   "hip": 62956,
+   "resource": [
+    2470.9,
+    2807.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p6",
+   "hip": 65378,
+   "resource": [
+    2481.9,
+    2913.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p7",
+   "hip": 67301,
+   "resource": [
+    2392.9,
+    3074.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p8",
+   "hip": 102098,
+   "resource": [
+    3900.3,
+    3538.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p9",
+   "hip": 100453,
+   "resource": [
+    3884.9,
+    3701.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p10",
+   "hip": 95947,
+   "resource": [
+    3727.2,
+    4103
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p11",
+   "hip": 72607,
+   "resource": [
+    3016,
+    2873.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p12",
+   "hip": 75097,
+   "resource": [
+    3003,
+    2942.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p13",
+   "hip": 79822,
+   "resource": [
+    3138,
+    2929.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p14",
+   "hip": 77055,
+   "resource": [
+    3127,
+    2854.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p15",
+   "hip": 11767,
+   "resource": [
+    3320,
+    2618.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p16",
+   "hip": 8796,
+   "resource": [
+    4969.3,
+    2082.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p17",
+   "hip": 10064,
+   "resource": [
+    4758,
+    2010.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p18",
+   "hip": 24608,
+   "resource": [
+    3651.2,
+    1403.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p19",
+   "hip": 28360,
+   "resource": [
+    3399.2,
+    1323.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p20",
+   "hip": 49669,
+   "resource": [
+    1023.8,
+    1645.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p21",
+   "hip": 86032,
+   "resource": [
+    2978.6,
+    4558.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p22",
+   "hip": 86742,
+   "resource": [
+    3011.9,
+    4815.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p23",
+   "hip": 83000,
+   "resource": [
+    2684.5,
+    4595.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p24",
+   "hip": 69673,
+   "resource": [
+    1817.5,
+    3715.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p25",
+   "hip": 1067,
+   "resource": [
+    5443.9,
+    2995.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p26",
+   "hip": 113963,
+   "resource": [
+    5161.9,
+    3552.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p27",
+   "hip": 97649,
+   "resource": [
+    4003.2,
+    4610.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p28",
+   "hip": 76267,
+   "resource": [
+    2356.4,
+    3892.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p29",
+   "hip": 74666,
+   "resource": [
+    2377.3,
+    3679.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p30",
+   "hip": 71075,
+   "resource": [
+    2285.3,
+    3410.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p31",
+   "hip": 63125,
+   "resource": [
+    2015.3,
+    2966.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p32",
+   "hip": 15863,
+   "resource": [
+    4102.2,
+    1842.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p33",
+   "hip": 14576,
+   "resource": [
+    4394.7,
+    1730.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p34",
+   "hip": 18532,
+   "resource": [
+    4199.2,
+    1466.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p35",
+   "hip": 18246,
+   "resource": [
+    4423.2,
+    1250.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p36",
+   "hip": 107315,
+   "resource": [
+    4821.2,
+    4173.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p37",
+   "hip": 109427,
+   "resource": [
+    5078.3,
+    4126.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p38",
+   "hip": 95501,
+   "resource": [
+    3840.7,
+    4839.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p39",
+   "hip": 93805,
+   "resource": [
+    3711.7,
+    5137.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p40",
+   "hip": 99473,
+   "resource": [
+    4260.6,
+    4873.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p41",
+   "hip": 93747,
+   "resource": [
+    3629.4,
+    4522.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p42",
+   "hip": 84012,
+   "resource": [
+    2587.3,
+    5506.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p43",
+   "hip": 81377,
+   "resource": [
+    2323.2,
+    5216.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p44",
+   "hip": 79882,
+   "resource": [
+    2218.9,
+    4942.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p45",
+   "hip": 54879,
+   "resource": [
+    1106.5,
+    2357.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p46",
+   "hip": 57632,
+   "resource": [
+    1109.9,
+    2697.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p47",
+   "hip": 54872,
+   "resource": [
+    1305.4,
+    2345.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p48",
+   "hip": 50583,
+   "resource": [
+    1339.4,
+    1847.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p49",
+   "hip": 37826,
+   "resource": [
+    2459.1,
+    864.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p50",
+   "hip": 36850,
+   "resource": [
+    2621.4,
+    954.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p51",
+   "hip": 91262,
+   "resource": [
+    3390.7,
+    3860.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p53",
+   "hip": 113881,
+   "resource": [
+    4797.9,
+    3316.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p54",
+   "hip": 677,
+   "resource": [
+    4947.2,
+    2885.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p55",
+   "hip": 5447,
+   "resource": [
+    4797.8,
+    2426.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p56",
+   "hip": 9640,
+   "resource": [
+    4519.8,
+    2119.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p57",
+   "hip": 17358,
+   "resource": [
+    4079.7,
+    1718.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p58",
+   "hip": 116727,
+   "resource": [
+    3603.3,
+    2673.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p59",
+   "hip": 106032,
+   "resource": [
+    3652.5,
+    2947.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p61",
+   "hip": 105199,
+   "resource": [
+    3761.7,
+    3111.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p62",
+   "hip": 4427,
+   "resource": [
+    4057.4,
+    2525.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p63",
+   "hip": 3179,
+   "resource": [
+    4177.3,
+    2582.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p65",
+   "hip": 746,
+   "resource": [
+    4088.9,
+    2695.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p66",
+   "hip": 6686,
+   "resource": [
+    4055.7,
+    2425.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p67",
+   "hip": 8886,
+   "resource": [
+    3940.9,
+    2357.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p68",
+   "hip": 3092,
+   "resource": [
+    4941.6,
+    2650.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p69",
+   "hip": 107310,
+   "resource": [
+    4432,
+    3704.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p70",
+   "hip": 104732,
+   "resource": [
+    4261,
+    3792
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p71",
+   "hip": 102488,
+   "resource": [
+    4069.3,
+    3789.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p72",
+   "hip": 97165,
+   "resource": [
+    3672.9,
+    3646.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p73",
+   "hip": 73555,
+   "resource": [
+    2436.1,
+    3487.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p74",
+   "hip": 72105,
+   "resource": [
+    2120.4,
+    3698.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p75",
+   "hip": 61941,
+   "resource": [
+    685.4,
+    3453.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p76",
+   "hip": 63090,
+   "resource": [
+    942.2,
+    3481.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p77",
+   "hip": 63608,
+   "resource": [
+    1225.8,
+    3390
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p78",
+   "hip": 66249,
+   "resource": [
+    1040.9,
+    3901.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p79",
+   "hip": 60129,
+   "resource": [
+    601.5,
+    3210.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p80",
+   "hip": 74785,
+   "resource": [
+    1605.6,
+    4850.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p81",
+   "hip": 25428,
+   "resource": [
+    3764.6,
+    725.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p82",
+   "hip": 23015,
+   "resource": [
+    3947.7,
+    996.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  }
+ ]
+}

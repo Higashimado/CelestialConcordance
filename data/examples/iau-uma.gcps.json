@@ -1,0 +1,92 @@
+{
+ "schema": 3,
+ "resource": {
+  "id": "iau-uma",
+  "service": "data/charts/iau/UMA.gif",
+  "width": 1000,
+  "height": 922
+ },
+ "note": "Control points matching engraved stars to Hipparcos numbers. Pixel coordinates are full resolution, origin at the top left of the image named in resource.",
+ "count": 7,
+ "epoch": 900,
+ "chirality": -1,
+ "transformation": "helmert",
+ "placement": {
+  "cx": 446.1866632051915,
+  "cy": -30.219176896200736,
+  "s": 10.66,
+  "phi0": 353.5
+ },
+ "gcps": [
+  {
+   "id": "p1",
+   "hip": 67301,
+   "resource": [
+    204.7,
+    329.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p2",
+   "hip": 65378,
+   "resource": [
+    273,
+    294.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p3",
+   "hip": 62956,
+   "resource": [
+    322.2,
+    303.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p4",
+   "hip": 59774,
+   "resource": [
+    384.4,
+    310.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p5",
+   "hip": 58001,
+   "resource": [
+    410.7,
+    356.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p6",
+   "hip": 54061,
+   "resource": [
+    496.4,
+    271.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p7",
+   "hip": 53910,
+   "resource": [
+    499.4,
+    334.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "schema": 3,
+ "resource": {
+  "id": "bayer-gem",
+  "service": "https://www.e-rara.ch/i3f/v20/77496",
+  "width": 6087,
+  "height": 4361
+ },
+ "note": "Control points matching engraved stars to Hipparcos numbers. Pixel coordinates are full resolution, origin at the top left of the image named in resource.",
+ "count": 20,
+ "epoch": 900,
+ "chirality": -1,
+ "transformation": "thinPlateSpline",
+ "placement": {
+  "cx": 3523.315110386345,
+  "cy": 1555.38595899936,
+  "s": 3.7058420635871983,
+  "phi0": 80.25734552612482
+ },
+ "gcps": [
+  {
+   "id": "p1",
+   "hip": 36850,
+   "resource": [
+    3010.2,
+    913.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p2",
+   "hip": 37826,
+   "resource": [
+    2775.3,
+    1195.6
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p3",
+   "hip": 35350,
+   "resource": [
+    3117.8,
+    2189.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p4",
+   "hip": 31681,
+   "resource": [
+    3876.3,
+    2287.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p5",
+   "hip": 32362,
+   "resource": [
+    3703.1,
+    2548.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p6",
+   "hip": 32246,
+   "resource": [
+    3840.2,
+    1568.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p7",
+   "hip": 35550,
+   "resource": [
+    3155,
+    1744.7
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p8",
+   "hip": 34088,
+   "resource": [
+    3433.6,
+    1903.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p9",
+   "hip": 28734,
+   "resource": [
+    4588.2,
+    1801.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p10",
+   "hip": 37279,
+   "resource": [
+    2541.3,
+    2983.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p11",
+   "hip": 33018,
+   "resource": [
+    3750.3,
+    860.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p12",
+   "hip": 34693,
+   "resource": [
+    3396.4,
+    1116.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p13",
+   "hip": 30883,
+   "resource": [
+    4065.4,
+    1988.8
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p14",
+   "hip": 36188,
+   "resource": [
+    2904.8,
+    2816.5
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p15",
+   "hip": 27989,
+   "resource": [
+    4613.8,
+    3046.2
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p16",
+   "hip": 29655,
+   "resource": [
+    4357.3,
+    1824.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p17",
+   "hip": 30343,
+   "resource": [
+    4209.3,
+    1814.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p18",
+   "hip": 37740,
+   "resource": [
+    2732.4,
+    1478.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p19",
+   "hip": 36962,
+   "resource": [
+    2934.4,
+    1296.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p20",
+   "hip": 36046,
+   "resource": [
+    3113.4,
+    1267.9
+   ],
+   "enabled": true,
+   "source": "hand"
+  }
+ ]
+}

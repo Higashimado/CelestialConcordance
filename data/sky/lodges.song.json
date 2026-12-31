@@ -1,0 +1,344 @@
+{
+ "source": "Stellarium chinese_song_dynasty sky culture, CC BY-SA 4.0",
+ "skyCulture": "chinese_song_dynasty",
+ "epoch": 1052,
+ "n": 28,
+ "lodges": [
+  {
+   "index": 1,
+   "hip": 65474,
+   "inCatalogue": true,
+   "name": {
+    "zh": "角",
+    "pinyin": "Jiǎo",
+    "en": "Horn",
+    "zh-Hant": "角",
+    "ja": "角"
+   }
+  },
+  {
+   "index": 2,
+   "hip": 69427,
+   "inCatalogue": true,
+   "name": {
+    "zh": "亢",
+    "pinyin": "Kàng",
+    "en": "Neck",
+    "zh-Hant": "亢",
+    "ja": "亢"
+   }
+  },
+  {
+   "index": 3,
+   "hip": 72622,
+   "inCatalogue": true,
+   "name": {
+    "zh": "氐",
+    "pinyin": "Dī",
+    "en": "Root",
+    "zh-Hant": "氐",
+    "ja": "氐"
+   }
+  },
+  {
+   "index": 4,
+   "hip": 78265,
+   "inCatalogue": true,
+   "name": {
+    "zh": "房",
+    "pinyin": "Fáng",
+    "en": "Room",
+    "zh-Hant": "房",
+    "ja": "房"
+   }
+  },
+  {
+   "index": 5,
+   "hip": 80112,
+   "inCatalogue": true,
+   "name": {
+    "zh": "心",
+    "pinyin": "Xīn",
+    "en": "Heart",
+    "zh-Hant": "心",
+    "ja": "心"
+   }
+  },
+  {
+   "index": 6,
+   "hip": 82514,
+   "inCatalogue": true,
+   "name": {
+    "zh": "尾",
+    "pinyin": "Wěi",
+    "en": "Tail",
+    "zh-Hant": "尾",
+    "ja": "尾"
+   }
+  },
+  {
+   "index": 7,
+   "hip": 88635,
+   "inCatalogue": true,
+   "name": {
+    "zh": "箕",
+    "pinyin": "Jī",
+    "en": "Winnowing Basket",
+    "zh-Hant": "箕",
+    "ja": "箕"
+   }
+  },
+  {
+   "index": 8,
+   "hip": 92041,
+   "inCatalogue": true,
+   "name": {
+    "zh": "斗",
+    "pinyin": "Dǒu",
+    "en": "Dipper",
+    "zh-Hant": "斗",
+    "ja": "斗"
+   }
+  },
+  {
+   "index": 9,
+   "hip": 100345,
+   "inCatalogue": true,
+   "name": {
+    "zh": "牛",
+    "pinyin": "Niú",
+    "en": "Ox",
+    "zh-Hant": "牛",
+    "ja": "牛"
+   }
+  },
+  {
+   "index": 10,
+   "hip": 102618,
+   "inCatalogue": true,
+   "name": {
+    "zh": "女",
+    "pinyin": "Nǚ",
+    "en": "Girl",
+    "zh-Hant": "女",
+    "ja": "女"
+   }
+  },
+  {
+   "index": 11,
+   "hip": 106278,
+   "inCatalogue": true,
+   "name": {
+    "zh": "虚",
+    "pinyin": "Xū",
+    "en": "Emptiness",
+    "zh-Hant": "虛",
+    "ja": "虚"
+   }
+  },
+  {
+   "index": 12,
+   "hip": 109074,
+   "inCatalogue": true,
+   "name": {
+    "zh": "危",
+    "pinyin": "Wēi",
+    "en": "Rooftop",
+    "zh-Hant": "危",
+    "ja": "危"
+   }
+  },
+  {
+   "index": 13,
+   "hip": 113963,
+   "inCatalogue": true,
+   "name": {
+    "zh": "室",
+    "pinyin": "Shì",
+    "en": "Encampment",
+    "zh-Hant": "室",
+    "ja": "室"
+   }
+  },
+  {
+   "index": 14,
+   "hip": 1067,
+   "inCatalogue": true,
+   "name": {
+    "zh": "壁",
+    "pinyin": "Bì",
+    "en": "Wall",
+    "zh-Hant": "壁",
+    "ja": "壁"
+   }
+  },
+  {
+   "index": 15,
+   "hip": 3693,
+   "inCatalogue": true,
+   "name": {
+    "zh": "奎",
+    "pinyin": "Kuí",
+    "en": "Legs",
+    "zh-Hant": "奎",
+    "ja": "奎"
+   }
+  },
+  {
+   "index": 16,
+   "hip": 8903,
+   "inCatalogue": true,
+   "name": {
+    "zh": "娄",
+    "pinyin": "Lóu",
+    "en": "Bond",
+    "zh-Hant": "婁",
+    "ja": "婁"
+   }
+  },
+  {
+   "index": 17,
+   "hip": 12719,
+   "inCatalogue": true,
+   "name": {
+    "zh": "胃",
+    "pinyin": "Wèi",
+    "en": "Stomach",
+    "zh-Hant": "胃",
+    "ja": "胃"
+   }
+  },
+  {
+   "index": 18,
+   "hip": 17499,
+   "inCatalogue": true,
+   "name": {
+    "zh": "昴",
+    "pinyin": "Mǎo",
+    "en": "Hairy Head",
+    "zh-Hant": "昴",
+    "ja": "昴"
+   }
+  },
+  {
+   "index": 19,
+   "hip": 20889,
+   "inCatalogue": true,
+   "name": {
+    "zh": "毕",
+    "pinyin": "Bì",
+    "en": "Net",
+    "zh-Hant": "畢",
+    "ja": "畢"
+   }
+  },
+  {
+   "index": 20,
+   "hip": 26176,
+   "inCatalogue": true,
+   "name": {
+    "zh": "觜",
+    "pinyin": "Zī",
+    "en": "Turtle Beak",
+    "zh-Hant": "觜",
+    "ja": "觜"
+   }
+  },
+  {
+   "index": 21,
+   "hip": 25930,
+   "inCatalogue": true,
+   "name": {
+    "zh": "参",
+    "pinyin": "Shēn",
+    "en": "Three Stars",
+    "zh-Hant": "參",
+    "ja": "参"
+   }
+  },
+  {
+   "index": 22,
+   "hip": 30343,
+   "inCatalogue": true,
+   "name": {
+    "zh": "井",
+    "pinyin": "Jǐng",
+    "en": "Well",
+    "zh-Hant": "井",
+    "ja": "井"
+   }
+  },
+  {
+   "index": 23,
+   "hip": 41822,
+   "inCatalogue": true,
+   "name": {
+    "zh": "鬼",
+    "pinyin": "Guǐ",
+    "en": "Ghost",
+    "zh-Hant": "鬼",
+    "ja": "鬼"
+   }
+  },
+  {
+   "index": 24,
+   "hip": 42313,
+   "inCatalogue": true,
+   "name": {
+    "zh": "柳",
+    "pinyin": "Liǔ",
+    "en": "Willow",
+    "zh-Hant": "柳",
+    "ja": "柳"
+   }
+  },
+  {
+   "index": 25,
+   "hip": 46390,
+   "inCatalogue": true,
+   "name": {
+    "zh": "星",
+    "pinyin": "Xīng",
+    "en": "Star",
+    "zh-Hant": "星",
+    "ja": "星"
+   }
+  },
+  {
+   "index": 26,
+   "hip": 48356,
+   "inCatalogue": true,
+   "name": {
+    "zh": "张",
+    "pinyin": "Zhāng",
+    "en": "Extended Net",
+    "zh-Hant": "張",
+    "ja": "張"
+   }
+  },
+  {
+   "index": 27,
+   "hip": 53740,
+   "inCatalogue": true,
+   "name": {
+    "zh": "翼",
+    "pinyin": "Yì",
+    "en": "Wings",
+    "zh-Hant": "翼",
+    "ja": "翼"
+   }
+  },
+  {
+   "index": 28,
+   "hip": 59803,
+   "inCatalogue": true,
+   "name": {
+    "zh": "轸",
+    "pinyin": "Zhěn",
+    "en": "Chariot",
+    "zh-Hant": "軫",
+    "ja": "軫"
+   }
+  }
+ ]
+}

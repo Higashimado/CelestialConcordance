@@ -1,0 +1,128 @@
+/* ---- Viewer ---- */
+
+/* Viewer-only rules. shell.css loads first and holds everything shared. */
+
+#map {
+  cursor: grab;
+}
+
+#map:active {
+  cursor: grabbing;
+}
+
+/* ---- The year scale ---- */
+
+#year-play {
+  align-self: end;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px; /* level with the band of the dynasties */
+}
+
+#year-play:empty {
+  visibility: hidden;
+}
+
+/* An edge, because there is nothing behind it but whatever the map shows. */
+#year-play svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--ground-2);
+  stroke-width: 2px;
+  paint-order: stroke;
+}
+
+/* A marked date is a stroke through the axis. */
+#year-rule .anchor path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+#year-rule .anchor-hit {
+  fill: transparent;
+}
+
+/* ---- The figure being read ---- */
+
+.figure-plate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 3px 10px;
+  background: var(--panel-90);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.figure-plate b {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-heavy);
+}
+
+/* The ring on a control point picked from the table. */
+#point-mark {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--gcp);
+  border-radius: 50%;
+  outline: var(--hairline) solid var(--rim);
+  pointer-events: none;
+}
+
+/* Keyboard position. The middle stays open so the star under it shows. */
+.reticle {
+  --arm: linear-gradient(var(--spark) 0 0);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  pointer-events: none;
+  background:
+    var(--arm) left / 14px 1.5px no-repeat,
+    var(--arm) right / 14px 1.5px no-repeat,
+    var(--arm) top / 1.5px 14px no-repeat,
+    var(--arm) bottom / 1.5px 14px no-repeat;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 700px) {
+  /* On the year label's row, at the end the label is not at. The hit area reaches above the scale
+     because the row alone is too low for a finger. */
+  #year-play {
+    position: absolute;
+    top: -6px;
+    left: 0;
+    z-index: 1;
+    width: 48px;
+    height: var(--hit);
+    margin: 0;
+    padding-top: 6px;
+    color: var(--ink-note);
+  }
+
+  #year-play.is-far {
+    right: 0;
+    left: auto;
+  }
+
+  #year-play svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Five tools: the two skies share a row, the other three take the next. */
+  .tray #layer-marks .is-word {
+    grid-column: span 3;
+  }
+}

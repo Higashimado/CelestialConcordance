@@ -1,0 +1,7 @@
+NORTH.webp  Dürer northern hemisphere
+  National Gallery of Art, Washington
+  CC0 1.0
+
+SOUTH.webp  Dürer southern hemisphere
+  National Gallery of Art, Washington
+  CC0 1.0

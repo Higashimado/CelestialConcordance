@@ -1,0 +1,86 @@
+{
+ "schema": 3,
+ "resource": {
+  "id": "bayer-lyr",
+  "service": "https://www.e-rara.ch/i3f/v20/77448",
+  "width": 6086,
+  "height": 4361
+ },
+ "note": "Control points matching engraved stars to Hipparcos numbers. Pixel coordinates are full resolution, origin at the top left of the image named in resource.",
+ "count": 7,
+ "epoch": 1300,
+ "chirality": 1,
+ "transformation": "helmert",
+ "gcps": [
+  {
+   "id": "p1",
+   "hip": 91262,
+   "resource": [
+    3431.5,
+    1645.4
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p2",
+   "hip": 93194,
+   "resource": [
+    3065.5,
+    2531.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p3",
+   "hip": 91971,
+   "resource": [
+    3273,
+    1821.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p4",
+   "hip": 92791,
+   "resource": [
+    3076.4,
+    1952.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p5",
+   "hip": 92420,
+   "resource": [
+    3244.9,
+    2393.3
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p6",
+   "hip": 94713,
+   "resource": [
+    2510.6,
+    1925
+   ],
+   "enabled": true,
+   "source": "hand"
+  },
+  {
+   "id": "p7",
+   "hip": 94481,
+   "resource": [
+    2559.1,
+    1790.1
+   ],
+   "enabled": true,
+   "source": "hand"
+  }
+ ]
+}

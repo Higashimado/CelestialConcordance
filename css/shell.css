@@ -1,0 +1,2424 @@
+/* ---- Shell ---- */
+
+/* Rules both pages share. Each page's own stylesheet loads after this one. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Form controls ignore the inherited face, so set it on them. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ---- Scrollbars ---- */
+/* Thin bars with no track. Engines ignore the ::-webkit-scrollbar rules once the standard pair is
+   set, so those serve older WebKit only. Select body and descendants, never *: the thumb token is
+   mixed on body and again in each scope. */
+body,
+body * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: var(--radius);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Author display rules outrank the UA rule for [hidden]; el.hidden must always win. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-synthesis: none;
+  font-size: var(--fs-body);
+  line-height: var(--lh-base);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    'tnum' 1,
+    'lnum' 1;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- Focus ---- */
+/* One focus ring on --accent-ink. :where keeps specificity at zero so components can replace it. */
+:where(button, a[href], input, select, textarea, [tabindex]):focus-visible {
+  outline: 1.5px solid var(--accent-ink);
+  outline-offset: 1px;
+}
+
+/* ---- The desk ---- */
+/* Sum these on body: a calc() made on :root keeps the root's values of its inputs. */
+body {
+  --dock: calc(var(--dock-h) + 12px); /* scale of years with border */
+  --over: calc(var(--inset) + var(--dock) + 8px); /* clear of the scale */
+  --side: max(var(--globe), 4 * var(--mark) + 2 * var(--hairline)); /* globe, or four drawings opposite */
+  --head: calc(var(--inset) + var(--mark) + var(--gap)); /* clear of the title */
+}
+
+/* With the scale hidden, the foot holds only the journal drawings. */
+body:has(#rule[hidden]) {
+  --dock: calc(var(--mark) + 2 * var(--hairline));
+}
+
+/* Both pages place the controls alike, so switching pages moves nothing. */
+.desk {
+  position: absolute;
+  z-index: 5;
+}
+
+.plate {
+  background: var(--panel-90);
+  border: var(--hairline) solid var(--hair-2);
+  color: var(--ink);
+}
+
+/* ---- Panels ---- */
+/* A panel, its name band and its opener share the colour of their subject. */
+[data-subject='chart'] {
+  --surface: var(--chart-ground);
+  --band: var(--chart-band);
+  --subject: var(--chart-ink);
+}
+
+[data-subject='points'] {
+  --surface: var(--points-ground);
+  --band: var(--points-band);
+  --subject: var(--points-ink);
+}
+
+[data-subject='solve'] {
+  --surface: var(--solve-ground);
+  --band: var(--solve-band);
+  --subject: var(--solve-ink);
+}
+
+[data-subject='kit'] {
+  --surface: var(--kit-ground);
+  --band: var(--kit-band);
+  --subject: var(--kit-ink);
+}
+
+.panel {
+  --hair: color-mix(in srgb, var(--ink) 38%, var(--surface));
+  --hair-2: color-mix(in srgb, var(--ink) 18%, var(--surface));
+  --ground-2: color-mix(in srgb, var(--surface) 78%, black);
+  background: var(--tooth), var(--surface);
+  color: var(--ink);
+  border: var(--hairline) solid color-mix(in srgb, var(--band) 72%, var(--ink));
+  box-shadow: var(--shadow-plate);
+}
+
+/* Inside panels only: the scale of years and the ring are sized for the page's steps. */
+.panel,
+.picker {
+  --fs-lead: 18px;
+  --fs-body: 15px;
+  --fs-note: 14px;
+  --fs-micro: 12px;
+}
+
+/* Eight columns side by side. */
+#table {
+  --fs-note: 13px;
+}
+
+.panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 37px;
+  padding: 0 0 3px var(--pad);
+  background: var(--band);
+}
+
+/* The page edge's divided scale, very faint. */
+.panel-head::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 18px, transparent 18px 36px);
+  opacity: 0.16;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-heavy);
+  line-height: 1;
+}
+
+.panel-close {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.panel-close:hover {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+.panel-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---- Marks ---- */
+
+/* A drawn button. A bar marks the one in force; a layer switched off is dimmed. */
+.mark {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--mark);
+  height: var(--mark);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+
+.mark svg {
+  width: 65%;
+  height: 65%;
+}
+
+.mark:hover {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+.mark[aria-pressed='true'] {
+  color: var(--ink);
+  box-shadow: inset -2px 0 0 var(--spark);
+}
+
+.mark input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mark:has(input:not(:checked)):not(.iconselect) {
+  color: var(--ink-3);
+}
+
+.mark:has(input:checked) {
+  color: var(--ink);
+}
+
+.mark:has(input:focus-visible) {
+  outline: 1.5px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+
+/* One dot per state a cycling button steps through, the current one lit. */
+.mark.is-cycle {
+  color: var(--ink);
+}
+
+.mark.is-cycle.is-off {
+  color: var(--ink-3);
+}
+
+.pips {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.pips i {
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-dot);
+  background: var(--ink-3);
+}
+
+.pips .is-on {
+  background: var(--spark);
+}
+
+.mark.is-word {
+  height: 28px;
+  font-size: var(--fs-body);
+}
+
+/* ---- The cartouche ---- */
+/* The chart's title is lettering, never a control. */
+
+#cartouche {
+  top: var(--inset);
+  left: var(--inset);
+  z-index: 6;
+  max-width: calc(100vw - 2 * var(--inset) - 340px);
+  text-shadow:
+    0 0 2px var(--ground-2),
+    0 0 4px var(--ground-2),
+    0 0 8px var(--ground-2);
+  pointer-events: none;
+}
+
+#chart-title-text {
+  display: block;
+  overflow: hidden;
+  font-size: var(--fs-title);
+  font-weight: var(--fw-heavy);
+  line-height: calc(var(--mark) + 2 * var(--hairline)); /* the strip's, for one line */
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:lang(zh) #chart-title-text {
+  letter-spacing: 0.06em;
+}
+
+/* ---- Choosing a chart ---- */
+
+#chart-pick {
+  appearance: none;
+  height: var(--mark);
+  padding: 0 var(--gap);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-note);
+  font-size: var(--fs-body);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#chart-pick:hover {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+#chart-pick[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--band);
+  box-shadow: inset 0 -2px 0 var(--spark);
+}
+
+/* The chart list and the page switch stand apart. */
+#pages {
+  position: relative;
+  display: flex;
+  gap: var(--gap-sm);
+}
+
+#chart-picker {
+  position: absolute;
+  top: calc(100% + var(--gap-xs));
+  right: -1px;
+  width: 310px;
+  padding: var(--gap-sm);
+}
+
+/* ---- The strip ---- */
+
+/* Above everything at the edges, because the chart list opens out of it. */
+#strip {
+  top: var(--inset);
+  right: var(--inset);
+  z-index: 9;
+  display: flex;
+  gap: var(--gap-sm);
+  pointer-events: none;
+}
+
+#strip > * {
+  pointer-events: auto;
+}
+
+#strip .plate {
+  display: flex;
+}
+
+/* The current page's name is underlined. */
+#modes a {
+  display: grid;
+  place-items: center;
+  height: var(--mark);
+  padding: 0 var(--gap);
+  color: var(--ink-note);
+  font-size: var(--fs-body);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#modes a:hover {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+#modes a[aria-current='page'] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--spark);
+}
+
+/* ---- The language switcher ---- */
+/* The select covers the mark at zero opacity, so the native list opens. */
+.iconselect > select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: var(--fs-body);
+  cursor: pointer;
+  appearance: none;
+}
+
+.iconselect:focus-within {
+  outline: 1.5px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+
+/* Two scripts in one glyph, naming neither language. */
+.glyph-lang {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.glyph-lang b {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-heavy);
+}
+
+.glyph-lang i {
+  margin-left: 1px;
+  font-size: var(--fs-body);
+}
+
+/* ---- Written buttons ---- */
+
+.text-btn {
+  appearance: none;
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+  white-space: nowrap;
+  padding: 4px 8px;
+  min-height: var(--hit);
+  cursor: pointer;
+}
+
+.text-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+/* Same border and hover as .text-btn, for a drawn glyph. */
+.icon-btn {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: var(--hit);
+  min-height: var(--hit);
+  padding: 0;
+  background: transparent;
+  color: var(--ink-2);
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+  cursor: pointer;
+  flex: none;
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---- Map field ---- */
+
+#field {
+  position: absolute;
+  inset: 0;
+  background: var(--ground);
+}
+
+/* Paint the page in the map's bottom layer: a chart blends only with what is inside the map. */
+.cc-table {
+  background: var(--page);
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+#map:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -3px;
+}
+
+.graduation {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Messages, over the scale and clear of the chart. */
+#notices {
+  z-index: 8;
+  bottom: calc(var(--over) + 4px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: min(560px, calc(100vw - 2 * var(--inset)));
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.map-status {
+  padding: 4px 14px;
+  background: var(--panel-90);
+  color: var(--ink);
+  font-size: var(--fs-lead);
+  transition: opacity var(--dur-slow) var(--ease);
+}
+
+.map-status:empty {
+  display: none;
+}
+
+/* The text is cleared once the fade has run, so :empty takes the box away. */
+.map-status.is-fading {
+  opacity: 0;
+}
+
+/* A chart's lines are screened onto the page; a print is inverted first. The holding libraries'
+   terms require the colophon to state this, and one button restores the photograph. */
+.cc-rubbing,
+.cc-chart {
+  mix-blend-mode: screen;
+  clip-path: var(--clip-plate, none);
+}
+
+.cc-rubbing canvas {
+  filter: var(--rubbing-filter);
+}
+
+.cc-chart canvas {
+  filter: var(--sheet-filter);
+}
+
+[data-tone='photo'] :is(.cc-rubbing, .cc-chart) {
+  mix-blend-mode: normal;
+}
+
+[data-tone='photo'] :is(.cc-rubbing, .cc-chart) canvas {
+  filter: none;
+}
+
+/* The comparison tools set both clips on the map. */
+.cc-stars,
+.cc-figures,
+.cc-graticule,
+.cc-overlay {
+  clip-path: var(--clip-sky, none);
+}
+
+/* ---- The instrument rail ---- */
+
+#instruments {
+  top: calc(var(--inset) + var(--mark) + var(--gap));
+  right: var(--inset);
+  display: flex;
+  flex-flow: column wrap-reverse;
+  gap: var(--gap);
+  max-height: calc(100dvh - var(--over) - var(--inset) - var(--mark) - 2 * var(--gap));
+}
+
+#instruments .plate,
+#instruments .ol-control {
+  display: flex;
+  flex-direction: column;
+}
+
+/* These arrive as OpenLayers controls, which OpenLayers' sheet would place on the map. */
+#view-tools {
+  display: contents;
+}
+
+/* Not before there is a chart to leave alone on the page. */
+#view-tools:empty + #desk {
+  display: none;
+}
+
+#instruments .ol-control {
+  position: static;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+#instruments .segment {
+  display: flex;
+  flex-direction: column;
+  border-bottom: var(--hairline) solid var(--hair-2);
+}
+
+/* Resting on one rail button writes out every name. */
+@media (hover: hover) and (pointer: fine) {
+  #instruments:hover {
+    z-index: 8;
+  }
+
+  #instruments :is(.mark, .ol-control button):not(.fold-menu *, .cc-canvas-menu *)::before {
+    content: attr(aria-label);
+    position: absolute;
+    top: 0;
+    right: calc(100% + 1px);
+    min-width: 76px;
+    height: 100%;
+    padding: 0 12px;
+    display: grid;
+    align-items: center;
+    justify-content: end;
+    background: var(--panel-70);
+    backdrop-filter: blur(8px); /* show tone, never words */
+    font-size: var(--fs-note);
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+
+  #instruments .plate label.mark:has(input):not(.fold-menu *)::before {
+    content: attr(data-tip);
+  }
+
+  :root:not(:lang(zh), :lang(ja))
+    #instruments
+    :is(.mark, .ol-control button):not(.fold-menu *, .cc-canvas-menu *)::before {
+    min-width: 148px;
+  }
+
+  /* A name is read whether or not what it names is showing. */
+  #instruments :is(.is-off, label.mark:has(input:not(:checked)))::before {
+    color: var(--ink-2);
+  }
+
+  /* An original-colour print is as light as the lettering and would show through. */
+  [data-tone='photo'] #instruments :is(.mark, .ol-control button):not(.fold-menu *, .cc-canvas-menu *)::before {
+    background: var(--panel-90);
+  }
+
+  #instruments:is(:hover, :has(:focus-visible)):not(:has([aria-expanded='true']))
+    :is(.mark, .ol-control button):not(.fold-menu *, .cc-canvas-menu *)::before {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 160ms;
+  }
+}
+
+/* ---- The journal ---- */
+/* Closed, the journal is four drawings in their leaf colours; open, one leaf beside the rail. */
+
+#spine {
+  right: var(--inset);
+  bottom: var(--inset);
+  z-index: 6;
+  display: flex;
+}
+
+#spine > * {
+  color: var(--subject);
+  text-decoration: none;
+}
+
+#spine > [aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--band);
+  box-shadow: inset 0 -2px 0 var(--subject);
+}
+
+/* A count on a dot over the corner, leaving the drawing in line. */
+.badge {
+  position: absolute;
+  top: -7px;
+  right: -3px;
+  min-width: 17px;
+  padding: 0 4px;
+  border-radius: var(--radius-dot);
+  background: var(--subject);
+  color: var(--ground-2);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-heavy);
+  line-height: 17px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.badge:empty {
+  display: none;
+}
+
+#journal {
+  position: absolute;
+  right: calc(var(--inset) + var(--mark) + var(--gap));
+  bottom: calc(var(--over) + 4px);
+  z-index: 7;
+  width: var(--journal-w);
+  max-height: calc(100dvh - var(--over) - var(--inset) - var(--mark) - 2 * var(--gap));
+  display: flex;
+  flex-direction: column;
+}
+
+#journal > section {
+  --pad: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#journal .panel-head {
+  flex: none;
+}
+
+/* Only the body scrolls, so no scrollbar runs beside a head. */
+.panel-body {
+  min-height: 0;
+  padding: var(--gap) var(--pad) var(--pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#journal .section-head:not(:first-child) {
+  margin-top: var(--gap-lg);
+}
+
+.prov {
+  margin: 0 0 var(--gap-sm);
+  font-size: var(--fs-note);
+  line-height: var(--lh-loose);
+  color: var(--ink-2);
+}
+
+/* Actions left, keys flush right. */
+.keys {
+  width: 100%;
+  border: solid var(--hair-2);
+  border-width: var(--hairline) 0;
+  border-collapse: collapse;
+  font-size: var(--fs-note);
+  line-height: 18px;
+  color: var(--ink);
+}
+
+.keys :is(th, td) {
+  padding: 5px 0;
+  text-align: left;
+}
+
+.keys tr + tr,
+.keys tbody {
+  border-top: var(--hairline) solid var(--hair-2);
+}
+
+.keys :is(th, td):last-child:not([colspan]) {
+  text-align: right;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.keys thead th {
+  color: var(--ink-note);
+  font-weight: var(--fw-regular);
+}
+
+.keys [scope='rowgroup'] {
+  padding-inline: 8px;
+  background: var(--band);
+  font-weight: var(--fw-heavy);
+}
+
+kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 5px;
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+  font-family: var(--font-text);
+  font-size: var(--fs-micro);
+  line-height: 16px;
+  text-align: center;
+  color: var(--ink);
+}
+
+/* ---- The globe ---- */
+
+#globe {
+  left: var(--inset);
+  bottom: var(--inset);
+  width: var(--globe);
+  height: var(--globe);
+}
+
+#globe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#globe canvas:active {
+  cursor: grabbing;
+}
+
+.globe-name {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  padding: 2px 8px;
+  background: var(--panel-solid);
+  font-size: var(--fs-note);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.globe-name:empty {
+  display: none;
+}
+
+/* ---- Section heads ---- */
+/* Headings in bold full ink. Han has no upper case and wide tracking pulls it apart, so keep
+   tracking small. */
+.section-head {
+  margin: 0 0 var(--gap-sm);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-heavy);
+  letter-spacing: 0.03em;
+  line-height: var(--lh-tight);
+  color: var(--ink);
+}
+
+/* ---- Toggles ---- */
+/* The label wraps the input so the whole row is the hit target. */
+.toggles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toggles li {
+  display: flex;
+  align-items: center;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  min-height: var(--hit);
+  width: 100%;
+  cursor: pointer;
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+}
+
+.toggle input {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+/* A square, and a smaller one in it when it is ticked. */
+:is(.toggle, .cell-toggle) input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+:is(.toggle, .cell-toggle) input::before {
+  content: '';
+  width: 60%;
+  height: 60%;
+  background: var(--accent);
+  scale: 0;
+  transition: scale var(--dur-fast) var(--ease);
+}
+
+:is(.toggle, .cell-toggle) input:checked::before {
+  scale: 1;
+}
+
+.toggle:has(input:checked) {
+  color: var(--ink);
+}
+
+/* ---- Sliders ---- */
+/* A range input drawn as a needle on a rule. The input is 24px tall round a 3px track, so the
+   whole band drags. */
+.slider-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'label out'
+    'input input';
+  align-items: center;
+  gap: var(--gap-xs) var(--gap-sm);
+  margin-top: var(--gap-sm);
+}
+
+.slider-label {
+  grid-area: label;
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+}
+
+.slider-row .num {
+  grid-area: out;
+  justify-self: end;
+}
+
+.slider-row input[type='range'] {
+  grid-area: input;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: var(--hit);
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.slider-row input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--hair);
+  border-radius: var(--radius);
+}
+
+.slider-row input[type='range']::-moz-range-track {
+  height: 3px;
+  background: var(--hair);
+  border-radius: var(--radius);
+}
+
+.slider-row input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 3px;
+  height: 15px;
+
+  /* centres the needle on the track */
+  margin-top: -6px;
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.slider-row input[type='range']::-moz-range-thumb {
+  width: 3px;
+  height: 15px;
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.slider-row input[type='range']:hover::-webkit-slider-thumb {
+  background: var(--spark);
+}
+
+.slider-row input[type='range']:hover::-moz-range-thumb {
+  background: var(--spark);
+}
+
+/* ---- Rail typography ---- */
+
+.num {
+  font-size: var(--fs-note);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+}
+
+/* Sentences take the page face; restate font-variant-numeric so their digits still align. */
+.note {
+  margin: var(--gap-sm) 0 0;
+  font-size: var(--fs-note);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: var(--lh-loose);
+  color: var(--ink-note);
+}
+
+.note:empty {
+  display: none;
+}
+
+.note.is-warning {
+  color: var(--danger);
+}
+
+.readout {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+}
+
+.readout dt,
+.readout dd {
+  align-self: stretch;
+  padding: 2px 0;
+  border-bottom: var(--hairline) dotted var(--hair);
+}
+
+.readout dt {
+  font-size: var(--fs-note);
+  color: var(--ink-note);
+}
+
+.readout dd {
+  margin: 0;
+  font-size: var(--fs-note);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Several values, stacked. */
+.readout dd > span:not([data-gloss]) {
+  display: block;
+}
+
+/* ---- The graduated rules ---- */
+/* Both pages' year scales share one line and one tick language. */
+
+#rule {
+  right: calc(var(--inset) + var(--side) + var(--gap));
+  bottom: var(--inset);
+  left: calc(var(--inset) + var(--side) + var(--gap));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: var(--dock);
+}
+
+/* No box round the scale, so its lettering has an edge and its band a ground over the map. */
+.rule-scale {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer; /* a press takes the hand there */
+}
+
+.rule-scale svg {
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The year label shows focus, so no ring. Cover :focus too: browsers ring a focused SVG after a
+   pointer press. */
+.rule-scale svg {
+  outline: none;
+}
+
+.rule-scale svg:focus-visible + .year-flag {
+  border-color: var(--ink);
+}
+
+.rule-scale text {
+  font-variant-numeric: tabular-nums lining-nums;
+  fill: var(--ink-2);
+  font-size: var(--fs-body);
+  stroke: var(--ground-2);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  user-select: none;
+}
+
+.rule-scale .era-name {
+  stroke: none;
+  pointer-events: none;
+}
+
+.rule-scale .era {
+  fill: var(--panel-70);
+}
+
+.rule-scale .era.is-shaded {
+  fill: color-mix(in srgb, var(--hair-2) 80%, transparent);
+}
+
+.rule-scale .axis,
+.rule-scale .tick {
+  fill: none;
+  stroke: var(--ink-note);
+  stroke-width: 1;
+}
+
+.rule-scale .hand {
+  fill: var(--spark);
+  stroke: var(--spark);
+  stroke-width: 1.5;
+
+  /* a mark under it still takes the pointer */
+  pointer-events: none;
+}
+
+/* The year label: drag it to move the year, press it to type one. */
+.year-flag {
+  position: absolute;
+  width: 46px;
+  height: 24px; /* MUST equal FLAG in js/year-rule.js */
+  padding: 0;
+  translate: -50% 0;
+  border: var(--hairline) solid var(--hair);
+  border-bottom: 2px solid var(--spark);
+  border-radius: var(--radius);
+  background: var(--ground-2);
+  color: var(--ink);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-heavy);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+}
+
+.year-flag:focus {
+  background: var(--ink);
+  color: var(--ground-2);
+  outline: 1.5px solid var(--spark);
+  cursor: text;
+}
+
+/* ---- The magnitude key ---- */
+/* The map's ground, because the discs carry the stars' colours. */
+.mag-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  margin-top: var(--gap-sm);
+}
+
+.mag-legend-title {
+  font-size: var(--fs-note);
+  color: var(--ink-2);
+}
+
+.mag-legend canvas {
+  background: var(--field);
+}
+
+/* ---- OpenLayers chrome ---- */
+
+.ol-viewport .ol-control button,
+#instruments .ol-control button,
+.tray .ol-control button {
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--mark);
+  height: var(--mark);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent !important;
+  color: var(--ink-2) !important;
+  font-family: var(--font-text);
+  font-size: var(--fs-readout);
+  font-weight: var(--fw-regular);
+  cursor: pointer;
+}
+
+#instruments .ol-control button:hover,
+.tray .ol-control button:hover {
+  background: var(--wash-hover) !important;
+  color: var(--ink) !important;
+}
+
+.ol-control button:focus-visible {
+  outline: 1.5px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+
+.cc-mapctl svg {
+  width: 65%;
+  height: 65%;
+}
+
+.cc-mapctl button[aria-pressed='true'] {
+  color: var(--ink) !important;
+  box-shadow: inset -2px 0 0 var(--spark);
+}
+
+/* ---- What opens out of a button of the rail ---- */
+/* A fold opens towards the middle of the desk. The button's corner marks that side. */
+.fold {
+  position: relative;
+}
+
+#instruments .fold > button::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  border: 3px solid transparent;
+  border-bottom-color: currentColor;
+  border-left-color: currentColor;
+}
+
+#instruments .fold > button[aria-expanded='true'] {
+  color: var(--ink) !important;
+  background: var(--band) !important;
+}
+
+.fold-menu,
+.cc-canvas-menu {
+  position: absolute;
+  top: 0;
+  right: calc(100% + var(--gap-sm));
+  z-index: 3;
+  width: max-content;
+  min-width: 190px;
+  max-width: min(340px, 70vw);
+  background: var(--panel-solid);
+  border: var(--hairline) solid var(--hair);
+  box-shadow: var(--shadow-plate);
+}
+
+#instruments .fold-menu {
+  min-width: 0;
+}
+
+/* A drawing and its name to a row. */
+#instruments .fold-menu :is(.mark, button) {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  justify-items: start;
+  gap: var(--gap-sm);
+  width: 100%;
+  height: 34px;
+  padding: 0 14px 0 10px;
+  color: var(--ink-note) !important;
+}
+
+#instruments .fold-menu svg {
+  width: 22px;
+  height: 22px;
+}
+
+#instruments .fold-menu .is-word {
+  font-size: var(--fs-readout);
+}
+
+#instruments .fold-menu :is(.mark, button)::after {
+  content: attr(aria-label);
+  font-size: var(--fs-note);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#instruments .fold-menu label.mark::after {
+  content: attr(data-tip);
+}
+
+#instruments .fold-menu :is(.mark, button):hover {
+  color: var(--ink) !important;
+  background: var(--wash-hover) !important;
+}
+
+#instruments .fold-menu :is([aria-pressed='true'], .mark:has(input:checked)) {
+  color: var(--ink) !important;
+  box-shadow: inset 2px 0 0 var(--spark);
+}
+
+#instruments .cc-mapctl .cc-canvas-item,
+.tray .cc-mapctl .cc-canvas-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent !important;
+  line-height: var(--lh-base);
+  text-align: left;
+}
+
+.cc-mapctl .cc-canvas-item:hover {
+  background: var(--wash-hover) !important;
+}
+
+.cc-mapctl .cc-canvas-item[aria-checked='true'] {
+  color: var(--ink) !important;
+  box-shadow: inset 2px 0 0 var(--spark);
+}
+
+/* Never the disabled attribute: it would take the tip that says why. */
+#instruments .cc-mapctl .cc-canvas-item[aria-disabled='true'],
+.tray .cc-mapctl .cc-canvas-item[aria-disabled='true'],
+.cc-canvas-item[aria-disabled='true'] .cc-canvas-detail {
+  color: var(--ink-3) !important;
+  cursor: default;
+}
+
+.cc-mapctl .cc-canvas-item[aria-disabled='true']:hover {
+  background: transparent !important;
+}
+
+/* Neither column may wrap into the other. */
+.cc-canvas-name,
+.cc-canvas-detail {
+  font-size: var(--fs-note);
+  white-space: nowrap;
+}
+
+.cc-canvas-detail {
+  color: var(--ink-note);
+}
+
+/* ---- The chart list ---- */
+
+.chart-list {
+  margin-bottom: var(--gap-xs);
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+}
+
+.chart-group + .chart-group {
+  border-top: var(--hairline) solid var(--hair);
+}
+
+.chart-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  min-height: var(--hit);
+  padding: 0 var(--gap-sm);
+  color: var(--ink-2);
+  font-size: var(--fs-note);
+  cursor: pointer;
+
+  /* Replace the default marker, which the tokens cannot colour. */
+  list-style: none;
+}
+
+.chart-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.chart-group > summary:hover {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+.chart-group-name::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-right: var(--gap-sm);
+  border: 4px solid transparent;
+  border-left-color: currentColor;
+  vertical-align: middle;
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.chart-group[open] > summary .chart-group-name::before {
+  transform: rotate(90deg);
+}
+
+/* Digits only, so the micro size is allowed. */
+.chart-group-count {
+  font-size: var(--fs-micro);
+  color: var(--ink-note);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Capped and scrolling, so a long group leaves the rest in reach. */
+.chart-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 34vh;
+  overflow-y: auto;
+  border-top: var(--hairline) solid var(--hair-2);
+}
+
+.chart-row {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: var(--hit);
+  padding: 4px var(--gap-sm) 4px var(--gap-lg);
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-note);
+  text-align: left;
+  cursor: pointer;
+}
+
+.chart-row:hover {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+/* The chart in force. */
+.chart-row.is-current {
+  color: var(--ink);
+  background: var(--wash-sel);
+  box-shadow: inset 2px 0 0 var(--spark);
+}
+
+/* ---- The point leaf ---- */
+
+/* Only the rows scroll. */
+[data-leaf='points'] > .panel-body {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-leaf='points'] > .panel-body > * {
+  flex: none;
+}
+
+[data-leaf='points'] > .panel-body > #table {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---- Point table ---- */
+
+/* Fixed layout keeps columns still whatever lands in them. */
+.points {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--fs-note);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* One grid per row, because a table body cannot scroll by itself. Head and body both reserve the
+   scrollbar's room. Each width fits its widest content and the star takes the rest. */
+#table .points {
+  --cols: 24px 30px 1fr 50px 58px 58px 42px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* A read-only table has no checkbox and no cross. */
+#table .points.is-fixed {
+  --cols: 30px 1fr 50px 58px 58px 42px;
+}
+
+#table :is(thead, tbody) {
+  display: block;
+  scrollbar-gutter: stable;
+}
+
+#table thead {
+  flex: none;
+  overflow: hidden;
+  background: var(--ground-2);
+  border-bottom: var(--hairline) solid var(--hair);
+}
+
+#table tbody {
+  min-height: 0;
+  max-height: 44vh;
+  overflow-y: auto;
+}
+
+#table tr {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+}
+
+#table :is(th, td) {
+  min-width: 0;
+  border: 0;
+}
+
+#table th {
+  padding: 0 4px;
+  line-height: 28px;
+}
+
+#table td {
+  height: auto;
+  line-height: var(--hit);
+}
+
+#table .points:not(.is-fixed) :is(th, td):is(:first-child, :last-child) {
+  padding: 0;
+}
+
+/* Set the star off from its number. */
+#table :is(th, td).ta-left {
+  padding-left: 10px;
+}
+
+#table td:has(+ .ta-left) {
+  color: var(--ink-note);
+}
+
+#table tbody tr + tr {
+  border-top: var(--hairline) solid var(--hair-2);
+}
+
+/* The sort mark stands on the outer side of the column name. */
+.points th[aria-sort] {
+  position: relative;
+  color: var(--ink);
+}
+
+.points th[aria-sort]::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 1px;
+  left: 4px;
+  height: 2px;
+  background: var(--subject);
+}
+
+.points th[aria-sort='ascending']::after {
+  top: 1px;
+  bottom: auto;
+}
+
+.points td.ta-left {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.points th {
+  background: var(--ground-2);
+  font-weight: var(--fw-regular);
+  color: var(--ink-note);
+  padding: 4px;
+  border-bottom: var(--hairline) solid var(--hair);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* The row is the hit target, so the cells carry the height. */
+.points td {
+  padding: 0 4px;
+  height: var(--hit);
+  border-bottom: var(--hairline) solid var(--hair-2);
+  white-space: nowrap;
+}
+
+/* Rows only: the head's blank end cells would let the wash through. */
+.points tbody tr {
+  cursor: pointer;
+}
+
+.points tbody tr:hover {
+  background: var(--wash-hover);
+}
+
+.points tr.is-selected {
+  background: var(--wash-sel);
+}
+
+.points tr.is-off {
+  color: var(--ink-note);
+}
+
+.points td.is-flagged {
+  color: var(--danger);
+}
+
+/* The box stays 12px; its wrapping label fills the cell as the target. */
+.cell-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hit);
+  cursor: pointer;
+}
+
+.cell-toggle input {
+  margin: 0;
+  width: 12px;
+  height: 12px;
+}
+
+.ta-left {
+  text-align: left;
+}
+
+.ta-right {
+  text-align: right;
+}
+
+.ta-center {
+  text-align: center;
+}
+
+.row-x {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-note);
+  cursor: pointer;
+  font-size: var(--fs-note);
+  line-height: 1;
+  width: var(--hit);
+  height: var(--hit);
+  padding: 0;
+}
+
+.row-x:hover {
+  color: var(--danger);
+}
+
+/* ---- The transformation table ---- */
+/* One row per transformation; a click redraws the canvas. It shares the point table's grid. */
+
+/* Own widths: the point table's first two columns would squeeze the name. */
+.transforms th:nth-child(1) {
+  width: auto; /* name and note take the rest */
+}
+
+.transforms th:nth-child(2) {
+  width: 52px; /* degrees of freedom: digit or n */
+}
+
+.transforms th:nth-child(3) {
+  width: 66px; /* fit px, widest 3473.9 */
+}
+
+.transforms th:nth-child(4) {
+  width: 64px; /* leave-one-out px */
+}
+
+.transforms th:nth-child(5) {
+  width: 58px; /* leave-one-out, arcmin */
+}
+
+.transforms td {
+  height: auto;
+  padding: 5px 4px;
+  white-space: normal;
+}
+
+/* A block, so the definition underline stops at the name. */
+.tf-name {
+  display: block;
+  color: var(--ink);
+}
+
+.transforms tr.is-off {
+  cursor: default;
+}
+
+/* A read-only table offers nothing to press. */
+.transforms.is-fixed :is(th, tbody tr) {
+  cursor: default;
+}
+
+.transforms.is-fixed tbody tr:not(.is-selected):hover {
+  background: none;
+}
+
+/* ---- The fit ---- */
+/* An empty reading hides its name, and all of them empty hide the heading. */
+
+#fit dt:has(+ dd:empty),
+#fit dd:empty,
+#fit-head:not(:has(+ #fit dd:not(:empty))) {
+  display: none;
+}
+
+/* The next heading is then the first thing under the band. */
+#journal #fit:not(:has(dd:not(:empty))) + .note:empty + .section-head {
+  margin-top: 0;
+}
+
+/* ---- Comparison ---- */
+
+/* A hairline inside a wider grab box. */
+.compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: var(--hit);
+  margin-left: calc(var(--hit) / -2);
+  background: linear-gradient(var(--ink) 0 0) center / 1.5px 100% no-repeat;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.compare-knob {
+  position: absolute;
+  top: calc(50% - 18px);
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 36px;
+  background: var(--ink);
+  border: 1.5px solid var(--rim);
+}
+
+.compare-side {
+  position: absolute;
+  top: calc(var(--inset) + 60px);
+  padding: 2px 8px;
+  background: var(--panel-90);
+  color: var(--ink);
+  font-size: var(--fs-note);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.compare-side.is-plate {
+  right: calc(100% - 4px);
+}
+
+.compare-side.is-sky {
+  left: calc(100% - 4px);
+  color: var(--star);
+}
+
+.compare-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  outline: var(--hairline) solid var(--rim);
+  pointer-events: none;
+}
+
+.compare-grip {
+  position: absolute;
+  right: 14.6%;
+  bottom: 14.6%;
+  width: 32px;
+  height: 32px;
+  margin: 0 -16px -16px 0;
+  padding: 0;
+  border: 1.5px solid var(--rim);
+  border-radius: 50%;
+  background: var(--ink);
+  cursor: move;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* A mouse carries the glass, so there the grip is for the keyboard alone. */
+@media (hover: hover) and (pointer: fine) {
+  .compare-grip:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ---- Glossary tooltip ---- */
+/* The one tooltip: [data-gloss] is a definition card, [data-tip] a compact chip. Never use native
+   title=, which touch cannot reach. */
+
+/* The cursor alone marks a glossed term; underlines would crowd the panels. */
+[data-gloss] {
+  cursor: help;
+}
+
+/* Inside something clickable, the pointer cursor wins. */
+.toggle[data-gloss],
+.toggle [data-gloss],
+.transforms tbody [data-gloss] {
+  cursor: inherit;
+}
+
+.glossary-tip {
+  position: fixed;
+
+  /* Above all map chrome: the vendor's reaches 11, the candidate picker 6. */
+  z-index: 40;
+  pointer-events: none;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 6px 10px 6px 11px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  border: var(--hairline) solid var(--hair);
+
+  /* --spark is only for the current or selected thing. */
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-base);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.glossary-tip.is-visible {
+  opacity: 1;
+}
+
+/* A mouse may enter and select from a reading card. Touch keeps pointer-events off, or the card
+   swallows the next tap. */
+@media (hover: hover) and (pointer: fine) {
+  .glossary-tip.is-visible:not(.is-label) {
+    pointer-events: auto;
+    cursor: text;
+  }
+}
+
+/* The chip is one line. */
+.glossary-tip.is-label {
+  max-width: none;
+  padding: 4px 9px;
+  border-left: 0;
+  white-space: pre;
+}
+
+.glossary-tip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--tip-arrow, 50%);
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--panel-solid);
+}
+
+.glossary-tip.is-below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--panel-solid);
+}
+
+.glossary-tip.is-beside::after {
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  border-top-color: transparent;
+  border-left-color: var(--panel-solid);
+}
+
+/* ---- Putting the desk away ---- */
+
+/* Through #app, to outweigh instruments that set display by id. */
+.is-clean #app > .desk,
+.is-clean #app > #journal {
+  display: none;
+}
+
+#desk-exit {
+  position: absolute;
+  top: var(--inset);
+  right: var(--inset);
+  z-index: 4;
+  background: var(--panel-90);
+}
+
+/* ---- Coming And Going ---- */
+
+/* The sky fades when its strength changes. */
+.cc-stars,
+.cc-figures {
+  transition: opacity var(--dur-arrive) var(--ease);
+}
+
+/* Whatever hidden toggles fades both ways. On a phone fold menus lie open in a sheet. */
+:is(#journal, #align, #chart-picker, .picker, .fold-menu, .drop-menu, .cc-canvas-menu, .cc-upright):not(.tray *) {
+  transition:
+    opacity var(--dur) var(--ease),
+    translate var(--dur) var(--ease),
+    display var(--dur) allow-discrete;
+
+  &[hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* Switching leaves fades in the new one. */
+#journal > section {
+  transition: opacity var(--dur) var(--ease);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* While the old page fades out, instruments drop their view-transition names, or they would draw
+   over a panel lying on them. */
+.is-dissolving :is(#cartouche, #strip, #globe, #rule, #spine) {
+  view-transition-name: none;
+}
+
+.is-dissolving::view-transition {
+  pointer-events: none;
+}
+
+.is-dissolving::view-transition-group(root),
+.is-dissolving::view-transition-old(root),
+.is-dissolving::view-transition-new(root) {
+  animation-duration: var(--dur-slow);
+}
+
+/* Across pages the instruments stay put and the chart crossfades. Never name the rail: a named
+   element cuts the backdrop blur of its names. */
+@view-transition {
+  navigation: auto;
+}
+
+#cartouche {
+  view-transition-name: cartouche;
+}
+
+#strip {
+  view-transition-name: strip;
+}
+
+#globe {
+  view-transition-name: globe;
+}
+
+#rule {
+  view-transition-name: rule;
+}
+
+#spine {
+  view-transition-name: spine;
+}
+
+/* ---- Responsive ---- */
+/* The phone's width MUST equal NARROW in js/desk.js. */
+@media (max-width: 1200px) {
+  :root {
+    --globe: 120px;
+  }
+}
+
+/* Keep the rail in one column: each height step is where the workbench's drawings stop fitting. */
+@media (max-height: 708px) and (min-width: 701px) {
+  :root {
+    --mark: 36px;
+  }
+}
+
+@media (max-height: 656px) and (min-width: 701px) {
+  :root {
+    --mark: 32px;
+  }
+}
+
+@media (max-height: 604px) and (min-width: 701px) {
+  :root {
+    --mark: 28px;
+  }
+
+  #instruments {
+    gap: var(--gap-sm);
+  }
+}
+
+/* A phone on its side has the rail, and pinch still zooms. */
+@media (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  #instruments .ol-zoom {
+    display: none;
+  }
+}
+
+@media (min-width: 701px) {
+  .phone-only {
+    display: none !important;
+  }
+}
+
+/* Phone layout: map, edge-to-edge year scale, bar of names opening sheets. js/phone.js moves the
+   rail's tools into the sheets. */
+@media (max-width: 700px) {
+  :root {
+    --inset: 16px;
+    --mark: 36px;
+    --globe: 76px;
+    --hit: 40px;
+    --notice: 0px;
+    --pages-w: 140px; /* page names, longer language */
+    --scale-h: 76px;
+    --tabs: calc(56px + env(safe-area-inset-bottom));
+  }
+
+  body {
+    --dock: calc(var(--scale-h) + var(--tabs));
+  }
+
+  /* A sheet stands on the bar and puts the scale away. The scale keeps its width, which its
+     divisions are measured from. */
+  body:has(#rule[hidden], #journal:not([hidden]), #align:not([hidden])) {
+    --dock: var(--tabs);
+  }
+
+  body:has(#journal:not([hidden]), #align:not([hidden])) #rule {
+    visibility: hidden;
+  }
+
+  #field {
+    bottom: var(--dock);
+  }
+
+  .is-clean #field {
+    bottom: 0;
+  }
+
+  /* ---- Head ---- */
+
+  #cartouche {
+    max-width: calc(100vw - 2 * var(--inset) - var(--pages-w) - var(--gap-sm));
+  }
+
+  #chart-title-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    align-content: center;
+    min-height: calc(var(--mark) + 2 * var(--hairline));
+    font-size: var(--fs-readout);
+    line-height: var(--lh-tight);
+    white-space: normal;
+  }
+
+  #strip #modes a {
+    padding: 0 10px;
+  }
+
+  #strip #settings,
+  #strip #charts,
+  #chart-picker,
+  #instruments {
+    display: none;
+  }
+
+  /* ---- Foot ---- */
+
+  #rule {
+    right: 0;
+    bottom: var(--tabs);
+    left: 0;
+    grid-template-columns: minmax(0, 1fr);
+    height: var(--scale-h);
+    background: var(--panel-solid);
+    border-top: var(--hairline) solid var(--hair-2);
+  }
+
+  #spine {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    height: var(--tabs);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--panel-solid);
+    border: 0;
+  }
+
+  #spine > * {
+    width: auto;
+    height: 100%;
+    color: var(--ink-note);
+  }
+
+  #spine svg {
+    color: var(--subject);
+  }
+
+  #spine > [aria-expanded='true'] {
+    color: var(--ink);
+    box-shadow: inset 0 2px 0 var(--subject);
+  }
+
+  #spine .badge {
+    top: 3px;
+    right: auto;
+    left: calc(50% + 7px);
+  }
+
+  /* Drawing over name, on the bar and in sheets. */
+  #spine > *,
+  .tray .mark,
+  .tray .ol-control button:not(.cc-canvas-item) {
+    align-content: center;
+    justify-items: center;
+    gap: 3px;
+  }
+
+  #spine svg,
+  .tray .mark svg,
+  .tray .cc-mapctl svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  #spine > *::after,
+  .tray .mark::after,
+  .tray .ol-control button:not(.cc-canvas-item)::after {
+    content: attr(aria-label);
+    font-size: var(--fs-note);
+    font-weight: var(--fw-regular);
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .tray label.mark::after {
+    content: attr(data-tip);
+  }
+
+  /* Instruments on the map stand over its lower corners. */
+  #globe {
+    bottom: calc(var(--dock) + var(--inset));
+  }
+
+  #compass {
+    position: absolute;
+    right: var(--inset);
+    bottom: calc(var(--dock) + var(--inset));
+    width: 44px;
+    height: 44px;
+    background: var(--panel-90);
+    border: var(--hairline) solid var(--hair-2);
+  }
+
+  body:not(.is-turned) #compass {
+    display: none;
+  }
+
+  #notices {
+    bottom: calc(var(--dock) + var(--inset) + var(--globe) + var(--gap));
+  }
+
+  /* An open leaf hides the passing message line. */
+  body:has(#journal:not([hidden])) #notices > .map-status {
+    display: none;
+  }
+
+  #chart-title-text,
+  .panel-head h2 {
+    font-family: var(--font-title);
+  }
+
+  /* ---- Sheets ---- */
+
+  .tray {
+    --fs-note: 13px;
+  }
+
+  .readout dt,
+  .readout dd {
+    padding: 5px 0;
+    font-size: var(--fs-body);
+  }
+
+  #journal {
+    right: 0;
+    bottom: var(--dock);
+    left: 0;
+    width: auto;
+    max-height: 52dvh;
+    border-width: var(--hairline) 0 0;
+  }
+
+  /* Sheets rise from the foot and return there. */
+  :is(#journal, #align, .picker) {
+    &[hidden] {
+      translate: 0 32px;
+    }
+
+    @starting-style {
+      translate: 0 32px;
+    }
+
+    &.is-held {
+      transition: none;
+    }
+  }
+
+  .panel-head {
+    height: 47px;
+    touch-action: none;
+  }
+
+  .panel-head::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: calc(50% - 16px);
+    width: 32px;
+    height: 3px;
+    background: var(--ink-note);
+  }
+
+  .panel-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tray {
+    position: relative;
+  }
+
+  .tray:empty,
+  .keys,
+  .section-head:has(+ .keys) {
+    display: none;
+  }
+
+  /* Three columns counted as six, so a pair can fill a row. */
+  .tray .plate {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--gap-xs);
+    margin-bottom: var(--gap);
+    background: transparent;
+    border: 0;
+  }
+
+  .tray :is(.ol-control, .segment, .fold) {
+    display: contents;
+  }
+
+  /* Fold menus lie open in a sheet. */
+  .tray .fold-menu {
+    display: contents !important;
+  }
+
+  .tray .fold:not(.cc-canvas) > button {
+    display: none !important;
+  }
+
+  .tray .pips {
+    position: static;
+    order: 1;
+  }
+
+  /* Pinch zooms and the map's button turns upright. */
+  .tray :is(.ol-zoom, .ol-control .cc-upright) {
+    display: none;
+  }
+
+  .tray .mark,
+  .tray .ol-control button:not(.cc-canvas-item) {
+    grid-column: span 2;
+    width: auto;
+    height: auto;
+    min-height: 60px;
+    padding: 6px 2px;
+    border: var(--hairline) solid var(--hair-2);
+  }
+
+  /* The view group holds four, two to a row. */
+  .tray #view-marks :is(.mark, .ol-control button:not(.cc-canvas-item)) {
+    grid-column: span 3;
+  }
+
+  .tray .mark.is-word {
+    font-size: var(--fs-readout);
+    line-height: 24px;
+  }
+
+  .tray .mark[aria-pressed='true'],
+  .tray .cc-mapctl button[aria-pressed='true'],
+  .tray .mark:has(input:checked) {
+    background: var(--band) !important;
+    box-shadow: inset 0 -2px 0 var(--spark);
+  }
+
+  .tray .mark:has(input:not(:checked)):not(.iconselect) {
+    color: var(--ink-note);
+  }
+
+  /* Tools for a leaf's subject head it, side by side. */
+  .tray > .mark {
+    display: inline-grid;
+    grid-auto-flow: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap-sm);
+    width: 50%;
+    min-height: 44px;
+    margin-bottom: var(--gap-sm);
+    border: var(--hairline) solid var(--hair);
+  }
+
+  .tray > .mark:only-child {
+    width: 100%;
+  }
+
+  .tray .cc-canvas-menu {
+    top: 72px;
+    right: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+    background: var(--ground-2);
+  }
+
+  .tray .cc-mapctl .cc-canvas-item {
+    min-height: 40px;
+    align-items: center;
+  }
+
+  .chart-rows {
+    max-height: none;
+  }
+
+  .chart-group > summary,
+  .chart-row {
+    min-height: 44px;
+    font-size: var(--fs-body);
+  }
+
+  #table .points.is-fixed {
+    --cols: 28px 1fr 46px 48px 48px 32px;
+  }
+
+  #table tbody {
+    min-height: 120px;
+  }
+
+  #journal:has([data-leaf='points']:not([hidden])) {
+    max-height: 60dvh;
+  }
+
+  /* A phone browser zooms the page to type into anything smaller. */
+  .panel .io-row input,
+  .panel .picker-search {
+    font-size: var(--fs-lead);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 1ms !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}

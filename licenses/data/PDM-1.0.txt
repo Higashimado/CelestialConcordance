@@ -1,0 +1,17 @@
+Public Domain Mark 1.0
+
+The Public Domain Mark is not a licence. It is a statement by the holding institution
+that the work is free of known copyright restrictions worldwide, so there is no legal
+code to reproduce here; this file records what the mark asserts and where it was read.
+
+  https://creativecommons.org/publicdomain/mark/1.0/
+
+Applied here to the two Hevelius hemispheres and the fifty-one Bayer plates, both held
+by ETH-Bibliothek Zuerich and served through e-rara. Each states PDM 1.0 in its own
+Dublin Core record, which is where this was read rather than inferred:
+
+  https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:www.e-rara.ch:77412
+  https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:www.e-rara.ch:133457
+
+The mark asks for no attribution. This site credits the holding institution anyway,
+because a reader who wants a better scan should be able to find who made this one.

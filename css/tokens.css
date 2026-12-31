@@ -1,0 +1,174 @@
+/* ---- Fonts ---- */
+
+/* --font-title is for titles and panel names, --font-text for everything else. */
+:root {
+  --font-title: 'STIX Two Text', 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
+  --font-text: var(--font-title);
+  --font-sans: system-ui, -apple-system, Roboto, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* Regional glyph forms. */
+:root:lang(zh-Hant) {
+  --font-title: 'STIX Two Text', 'Noto Serif HK', 'Source Han Serif HK', 'Noto Serif SC', Georgia, serif;
+  --font-sans: system-ui, -apple-system, Roboto, 'PingFang HK', 'Noto Sans HK', 'Microsoft JhengHei', sans-serif;
+}
+
+:root:lang(ja) {
+  --font-title: 'STIX Two Text', 'Noto Serif JP', 'Source Han Serif', 'Noto Serif SC', Georgia, serif;
+  --font-sans: system-ui, -apple-system, Roboto, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+}
+
+/* A Song's thin strokes are lost in small type on a phone, so only titles keep the serif. */
+@media (max-width: 700px) {
+  :root:root {
+    --font-text: var(--font-sans);
+  }
+}
+
+/* ---- Type scale ---- */
+/* Use these sizes only, in integer steps. Latin and digits stop at --fs-micro. Anything that can
+   receive a Chinese string is --fs-note or larger. */
+:root {
+  --fs-title: 28px; /* name of the chart */
+  --fs-readout: 20px; /* the number a rule reports */
+  --fs-lead: 16px; /* panel name, year label, messages */
+  --fs-body: 13px; /* body copy, control labels */
+  --fs-note: 12px; /* data rows, ticks, CJK floor */
+  --fs-micro: 11px; /* Latin and digits only */
+
+  --fw-regular: 400;
+  --fw-heavy: 600;
+
+  --lh-tight: 1.2;
+  --lh-base: 1.5;
+  --lh-loose: 1.7;
+}
+
+/* ---- Geometry and motion ---- */
+/* Square corners: round is only for marks that are round, and for native scrollbars. */
+:root {
+  --neat: 20px; /* reading band at page edge; MUST equal NEAT in js/desk.js */
+  --inset: 30px; /* where instruments start from edges */
+  --mark: 40px; /* a drawn button, square */
+  --notice: 0px; /* kept clear over the scale for a line */
+  --dock-h: 58px;
+  --globe: 148px; /* and the words across from it */
+  --journal-w: 400px;
+  --radius: 0;
+  --radius-dot: 9px; /* a count on its dot, up to three figures */
+  --hairline: 1px;
+
+  --hit: 24px; /* smallest interactive box, both axes */
+
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap: 14px;
+  --gap-lg: 22px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+  --dur-arrive: 900ms;
+}
+
+/* ---- The page ---- */
+/* The paper tooth is a built texture and must stay too faint to read as a pattern. */
+:root {
+  --tooth: url('textures/tooth.webp') 0 0 / 256px auto;
+  --page: var(--tooth), radial-gradient(105% 95% at 50% 44%, #2e455b, #26394f 55%, #1d2b3f);
+}
+
+/* ---- Contrast discipline ---- */
+/* Under 18px 4.5:1: --ink, -2, -note, --accent-ink, --danger. Large text and graphics 3:1:
+     --accent, -2, --spark, --star, --gcp. No floor: --ink-3, --hair, -2. Draw with --accent, write
+     with --accent-ink. Captions take --ink-note. Judge on the lightest and darkest ground. */
+
+/* ---- Palette ---- */
+/* Cool for the old chart, warm for the modern sky; every other colour stays neutral. */
+:root {
+  --ground: #26394f;
+  --ground-2: #1b2a3d;
+  --panel: 32, 48, 67;
+  --ink: #ece6d9;
+  --ink-2: #cdd4d9;
+  --ink-note: #b3bfca;
+  --ink-3: #71859a;
+  --hair: #6a8299;
+  --hair-2: #41586f;
+  --accent: #cfae70;
+  --accent-ink: #dcc08a;
+  --accent-2: #8fb3bf;
+  --spark: #e08a64;
+  --danger: #f0a78c;
+  --star: #f1e2bc;
+  --gcp: #9ad9b4;
+  --halo: rgba(236, 230, 217, 0.35);
+
+  /* Panel ground, name band and icon ink per subject: chart, points, solve, display. Keep all four
+     at one lightness and strength, darker than the page. */
+  --chart-ground: #29262e;
+  --chart-band: #484058;
+  --chart-ink: #b8a7da;
+  --points-ground: #212a27;
+  --points-band: #2c4c42;
+  --points-ink: #7ec1ac;
+  --solve-ground: #2e2526;
+  --solve-band: #593c41;
+  --solve-ink: #dc9ea8;
+  --kit-ground: #26282a;
+  --kit-band: #3f464d;
+  --kit-ink: #a5b3c2;
+
+  /* Outline that separates stars and figure lines from the chart under them. */
+  --rim: #16222f;
+
+  /* The ground inside the edge of a chart, and that of a drawn sky. */
+  --stone: #17253a;
+  --vault: #1f3046;
+
+  /* Turns rubbings and dark-on-light prints into the same pale slate lines on a clear ground. */
+  --rubbing-filter: grayscale(1) contrast(2.3) brightness(0.58) sepia(0.5) hue-rotate(172deg) saturate(0.8);
+  --sheet-filter: grayscale(1) invert(1) contrast(2) brightness(0.64) sepia(0.5) hue-rotate(172deg) saturate(0.8);
+}
+
+/* A print in original colours is bright, so the map alone takes dark inks. */
+[data-tone='photo'][data-sheet='print'] #map {
+  --star-ink: #1c3c60;
+  --star: #1c3c60;
+  --rim: #f4eee0;
+  --accent: #8a5717;
+  --accent-2: #23656e;
+  --spark: #b03a1b;
+  --danger: #a32a16;
+  --gcp: #17653f;
+  --hair: #5d6f80;
+  --ink-3: #6f7d8a;
+  --field: #f1e9d8;
+  --field-ink: #2a3a4a;
+}
+
+/* ---- Derived tokens ---- */
+body {
+  --wash-sel: color-mix(in srgb, var(--spark) 12%, transparent);
+  --wash-hover: color-mix(in srgb, var(--ink) 8%, transparent);
+  --panel-solid: rgb(var(--panel));
+  --panel-90: rgba(var(--panel), 0.9);
+  --panel-70: rgba(var(--panel), 0.7);
+  --shadow-lift: 0 1px 4px rgba(8, 14, 22, 0.35);
+  --shadow-plate: 0 2px 12px rgba(8, 14, 22, 0.3);
+
+  /* Mixed from the scope's own ink, to read on dark and light. */
+  --scroll-thumb: color-mix(in srgb, var(--ink) 22%, transparent);
+  --scroll-thumb-hover: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+/* Defined outside #map so the star size key in the journal can read them. */
+body {
+  --field: var(--vault);
+  --field-ink: var(--ink-note);
+}
+
+[data-canvas='chart'] {
+  --field: var(--stone);
+}

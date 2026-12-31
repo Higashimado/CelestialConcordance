@@ -1,0 +1,66 @@
+{
+  "_note": "Provisional geometry for the Kyoto rubbing, measured from the image alone, before any star has been matched. The reverse solve replaces every field here.",
+  "resource": {
+    "service": "https://rmda.kulib.kyoto-u.ac.jp/iiif/3/RB00033991%2FRB00033991_00001_0.ptif",
+    "width": 18332,
+    "height": 40469
+  },
+  "method": {
+    "tool": "tools/measure-stone.mjs",
+    "crop": "region 1500,7600,15300,15300 rendered 3060 wide, so five full-resolution pixels per sample",
+    "circles": "each ring followed on 2160 rays as one closed path, then its radius split into a mean, a centre and a stretch by harmonics; the equator is measured first and its shape carries the search for the other two",
+    "azimuth": "directions of the lunar lodge dividers, stretch removed, against the twenty-eight determinative stars precessed to the stated epoch, scanned over every rotation in both handednesses"
+  },
+  "centre": [
+    9160,
+    15206
+  ],
+  "circles": [
+    {
+      "name": "inner, perpetual visibility",
+      "polarDistance": 35,
+      "radius": 1583.7,
+      "rms": 6.3,
+      "pxPerDegree": 45.248,
+      "stretch": 0.026,
+      "axis": 86
+    },
+    {
+      "name": "celestial equator",
+      "polarDistance": 90,
+      "radius": 4184,
+      "rms": 16.3,
+      "pxPerDegree": 46.488,
+      "stretch": 0.0251,
+      "axis": 84.3
+    },
+    {
+      "name": "outer, perpetual invisibility",
+      "polarDistance": 145,
+      "radius": 6774.7,
+      "rms": 19.5,
+      "pxPerDegree": 46.722,
+      "stretch": 0.0272,
+      "axis": 94.3
+    }
+  ],
+  "finding": "The three circles give 45.248, 46.488 and 46.722 pixels per degree, a spread of 3.2 per cent across 110 degrees of polar distance, with the inner circle the small one. Their radii stand as 0.3785 to 1 to 1.6192, which is the ratio of the 19.9, 52.5 and 85 centimetres published for the stone itself, so the departure from a single scale belongs to the engraving and not to the image. The steps from circle to circle are 47.28 and 47.10 pixels per degree, equal to 0.4 per cent. On this image every ring is also an ellipse, longer by about 5 per cent from top to bottom than from side to side, which a similarity cannot absorb. Whether the stars obey the same law is a separate question, and the one the control points exist to answer.",
+  "params": {
+    "cx": 9160,
+    "cy": 15206,
+    "s": 46.153,
+    "phi0": 318.46,
+    "a1": 0,
+    "a2": 0,
+    "chirality": -1,
+    "epoch": 1190
+  },
+  "confidence": {
+    "centre": "good, the three rings place it within 45 full-resolution pixels of one another",
+    "s": "the mean of three circles that spread by 3.2 per cent",
+    "a1_a2": "held at zero because three circles are too few to choose a curved law over an offset one",
+    "phi0": "good to about half a degree, the median distance from a determinative star to its divider being 0.69 degrees",
+    "chirality": "settled by the dividers alone: 24 of 28 determinative stars fall within two degrees of one at -1 and 16 at +1. The control points agree. The catalogue row declares it and outranks the value here, and phi0 is only right beside this sign.",
+    "epoch": "not determined here. Rotating the azimuth origin absorbs uniform precession, so the lodge dividers constrain the chart's orientation but say almost nothing about its date. Only the radial coordinate carries the epoch, and that needs matched stars."
+  }
+}

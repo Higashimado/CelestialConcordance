@@ -1,0 +1,611 @@
+/* ---- Workbench ---- */
+
+/* Only what the workbench alone has; the shared desk styles load first. */
+:root {
+  --notice: 38px;
+  --journal-w: 460px;
+}
+
+#rule {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---- What there is to do ---- */
+
+:root {
+  --left-w: 320px; /* whatever opens under the title */
+}
+
+/* Lit when solving is the next step. The button under the points shows only then. */
+#solve.is-next,
+#points-solve {
+  background: var(--accent);
+  color: var(--ground-2);
+}
+
+/* Its name sits on the names' ground. */
+#solve.is-next::before {
+  color: var(--ink);
+}
+
+#points-solve {
+  margin-left: auto;
+  border-color: var(--accent);
+}
+
+#solve.is-next:hover,
+#points-solve:hover {
+  background: var(--accent-ink);
+}
+
+#solve[aria-disabled='true'] {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.act {
+  appearance: none;
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-note);
+  padding: 5px 14px;
+  min-height: var(--hit);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.act:hover {
+  background: var(--wash-hover);
+  border-color: var(--ink-2);
+}
+
+.act.is-wide {
+  width: 100%;
+  margin-top: var(--gap-sm);
+}
+
+/* ---- Alignment ---- */
+
+#align,
+.picker {
+  top: var(--head);
+  left: var(--inset);
+  width: var(--left-w);
+}
+
+#align {
+  --pad: 12px;
+  padding: 0 var(--pad) var(--pad);
+}
+
+#align .panel-head {
+  margin: 0 calc(-1 * var(--pad)) var(--gap);
+}
+
+.align-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-sm);
+  min-height: var(--hit);
+}
+
+#align .keys {
+  margin-bottom: var(--gap);
+}
+
+#tally:not(:empty) {
+  margin-bottom: var(--gap);
+}
+
+/* While the sky is being moved a click places no point, so no crosshair. */
+#map.is-aligning {
+  cursor: move;
+}
+
+/* ---- Field ---- */
+
+#map {
+  cursor: crosshair;
+}
+
+/* ---- Notices ---- */
+
+/* Between the edge of the page and an open leaf. */
+@media (min-width: 701px) {
+  body:has(#journal:not([hidden])) #notices {
+    right: calc(var(--inset) + var(--mark) + var(--gap) + var(--journal-w) + var(--gap));
+    left: var(--inset);
+    width: auto;
+    translate: none;
+  }
+}
+
+.bar {
+  pointer-events: auto;
+  font-size: var(--fs-lead);
+  color: var(--ink);
+  background: var(--panel-90);
+  border-left: 2px solid var(--spark);
+  padding: 8px 14px;
+}
+
+.bar > .text-btn {
+  font-size: var(--fs-body);
+}
+
+/* A sentence and the two answers to it, laid out together. */
+#leaving {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+/* ---- Candidate picker ---- */
+/* Under the title, as wide as the alignment panel. */
+.picker {
+  /* Shared by header and rows, so fixed widths: auto tracks would differ per row. */
+  --picker-cols: 14px 1fr 34px 60px; /* index, name, 6.5, not on chart */
+  position: absolute;
+  --pad: 10px;
+  z-index: 8;
+  overflow: hidden;
+}
+
+/* The unit is stated once here, not beside every value. */
+.picker-cols {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  display: grid;
+  grid-template-columns: var(--picker-cols);
+  gap: var(--gap-sm);
+  padding: 5px 10px;
+  border-bottom: var(--hairline) solid var(--hair-2);
+  font-size: var(--fs-note);
+  color: var(--ink-note);
+}
+
+.picker-colnum {
+  text-align: right;
+  white-space: nowrap;
+}
+
+:root:not(:lang(zh), :lang(ja)) .picker {
+  --picker-cols: 14px 1fr 66px 78px; /* Magnitude, Distance px */
+}
+
+.picker-list {
+  max-height: 40vh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.picker-empty {
+  padding: 10px;
+  font-size: var(--fs-note);
+  color: var(--ink-2);
+}
+
+/* ---- Searching the whole catalogue ---- */
+/* Search stays reachable inside the open popover. */
+.picker-foot {
+  border-top: var(--hairline) solid var(--hair-2);
+}
+
+/* A row like the ones over it, with the key they leave free. */
+.picker-mark {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: var(--gap-sm);
+  align-items: baseline;
+  width: 100%;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--fs-note);
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker-mark:hover {
+  color: var(--ink);
+  background: var(--wash-hover);
+}
+
+.picker-search {
+  display: block;
+  width: calc(100% - 20px);
+  min-height: 28px;
+  margin: 6px 10px 10px;
+  appearance: none;
+  padding: 3px 7px;
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+  background: var(--ground-2);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--fs-note);
+}
+
+.picker-search::placeholder {
+  color: var(--ink-note);
+}
+
+.picker-row {
+  display: grid;
+  grid-template-columns: var(--picker-cols);
+  gap: var(--gap-sm);
+  align-items: baseline;
+  width: 100%;
+  padding: 5px 10px;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-note);
+  text-align: left;
+  cursor: pointer;
+}
+
+.picker-row:hover,
+.picker-row.is-current {
+  background: var(--wash-sel);
+}
+
+.picker-key {
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink-note);
+}
+
+.picker-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-num {
+  font-size: var(--fs-note);
+  font-variant-numeric: tabular-nums lining-nums;
+  text-align: right;
+  color: var(--ink-2);
+}
+
+/* A star the model cannot place has no distance, which differs from zero. */
+.picker-num.is-absent {
+  color: var(--ink-note);
+}
+
+/* ---- What is done with the points ---- */
+
+.io-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  margin-top: var(--gap);
+}
+
+.drop {
+  position: relative;
+}
+
+#outliers {
+  margin-left: auto;
+  color: var(--ink-note);
+  font-size: var(--fs-note);
+}
+
+#outliers-count {
+  margin-left: var(--gap-xs);
+  color: var(--danger);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+#points-match {
+  margin: 0 0 var(--gap);
+}
+
+/* A word that opens a list has the corner for it. */
+.drop > .text-btn::after {
+  content: '';
+  display: inline-block;
+  margin-left: 6px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  translate: 0 2px;
+}
+
+#points-load:has(+ * > #points-example[hidden])::after {
+  display: none;
+}
+
+.drop > .text-btn[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--band);
+}
+
+.drop > .text-btn:disabled {
+  color: var(--ink-3);
+  border-color: var(--hair-2);
+  cursor: default;
+}
+
+.drop-menu {
+  position: absolute;
+  bottom: calc(100% + var(--gap-xs));
+  left: 0;
+  z-index: 3;
+  min-width: 132px;
+  background: var(--ground-2);
+  border: var(--hairline) solid var(--hair);
+  box-shadow: var(--shadow-plate);
+}
+
+.drop-menu > button {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--fs-note);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.drop-menu > button:is(:hover, :focus-visible) {
+  background: var(--wash-hover);
+}
+
+/* ---- The planes ---- */
+
+.planes th:nth-child(1) {
+  width: auto;
+}
+
+.planes th:nth-child(2),
+.planes th:nth-child(3) {
+  width: 76px; /* Meilleure, the longest head in any language */
+}
+
+/* Nothing in this one is chosen by a click. */
+.planes :is(th, tbody tr) {
+  cursor: default;
+}
+
+.planes tbody tr:not(.is-selected):hover {
+  background: none;
+}
+
+.plane-best {
+  display: inline-block;
+  padding: 0 5px;
+  color: var(--subject);
+}
+
+.plane-best svg {
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* A heading with what can be done about it across from it. */
+.section-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--hit);
+  margin: var(--gap-lg) 0 var(--gap-sm);
+}
+
+.section-row > .section-head {
+  margin: 0;
+}
+
+.section-row > .text-btn:disabled {
+  color: var(--ink-note);
+  border-color: transparent;
+  cursor: default;
+}
+
+/* An unfitted row is still clickable: clicking fits it. */
+.transforms tr.is-pending {
+  cursor: pointer;
+}
+
+/* ---- The epoch rule ---- */
+/* The workbench's own parts of the scale: the answer and its interval, in the pale ink. */
+
+#epoch-rule .epoch-likely {
+  fill: var(--ink-2);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+#epoch-rule .epoch-hit {
+  fill: transparent;
+}
+
+#epoch-rule .epoch-best {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+#epoch-rule .epoch-year {
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+/* ---- Carrying files in and out ---- */
+/* In on the first line and out on the second, under the table they are about. */
+.io-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  margin-bottom: var(--gap-xs);
+}
+
+/* Outline, not dimming: the drop target must stay legible. */
+#field.is-dropping::after {
+  content: '';
+  position: absolute;
+  inset: var(--gap-sm);
+  border: 2px dashed var(--spark);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.io-row input[type='url'] {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--hit);
+  background: var(--ground-2);
+  color: var(--ink);
+  border: var(--hairline) solid var(--hair);
+  border-radius: var(--radius);
+  padding: 0 var(--gap-xs);
+  font-size: var(--fs-note);
+}
+
+.io-row input[type='url']:focus-visible {
+  outline: var(--hairline) solid var(--spark);
+  outline-offset: 1px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 700px) {
+  :root {
+    --notice: 0px;
+  }
+
+  #align,
+  .picker {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    border-width: var(--hairline) 0 0;
+  }
+
+  /* There is the width for the English heads. */
+  .picker {
+    --picker-cols: 14px 1fr 66px 74px;
+  }
+
+  #align {
+    z-index: 7;
+    bottom: var(--dock);
+  }
+
+  .picker-list {
+    max-height: 26dvh;
+  }
+
+  .picker-row,
+  .picker-mark,
+  .picker-search {
+    min-height: 40px;
+    align-items: center;
+  }
+
+  #table .points {
+    --cols: 28px 26px 1fr 44px 46px 46px 30px var(--hit);
+  }
+
+  .drop-menu > button {
+    min-height: 44px;
+  }
+
+  /* Takes the free end of the first heading's row. */
+  [data-leaf='solve'] .panel-body {
+    position: relative;
+  }
+
+  [data-leaf='solve'] .tray {
+    position: absolute;
+    top: var(--gap);
+    right: var(--pad);
+  }
+
+  /* The first heading may be the second one while nothing is solved above it. */
+  #journal #fit-head,
+  #journal #fit:not(:has(dd:not(:empty))) + .note:empty + .section-head {
+    margin: 0 0 var(--gap-xs);
+    line-height: var(--hit);
+  }
+
+  [data-leaf='solve'] .tray > #solve {
+    width: auto;
+    min-height: var(--hit);
+    margin: 0;
+    padding: 0 10px 0 6px;
+    gap: 4px;
+  }
+
+  /* Chart actions in one row, point actions in the next; each row shares its width equally. */
+  [data-leaf='points'] .tray {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-xs);
+    margin-bottom: var(--gap-sm);
+  }
+
+  [data-leaf='points'] .tray > .mark {
+    flex: 1 1 0;
+    margin: 0;
+    padding: 0 6px;
+  }
+
+  /* Without a server to save to it exports the file, and the row under it does that. */
+  .tray > #save[data-i18n-tip='studio.save.download'] {
+    display: none;
+  }
+
+  .tray .io-foot {
+    display: grid;
+    flex: 1 0 100%;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--gap-xs);
+    margin: 0;
+  }
+
+  .tray #points-solve {
+    margin: 0;
+  }
+
+  .tray .drop > .text-btn {
+    width: 100%;
+  }
+
+  /* The row has no room for it, and the figures it counts are red in the table. */
+  .tray #outliers {
+    display: none;
+  }
+
+  .tray .io-foot .text-btn {
+    min-height: 44px;
+    padding: 0 4px;
+  }
+
+  .tray .drop-menu {
+    top: calc(100% + var(--gap-xs));
+    bottom: auto;
+  }
+}
